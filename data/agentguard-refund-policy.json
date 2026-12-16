@@ -1,0 +1,32 @@
+{
+  "about": "The refund policy of the AgentGuard project, written as a business policy. Used by AgentGuardCase: rules extracted from this text are run over AgentGuard's 240 logged agent runs.",
+  "examples": [],
+  "policies": [
+    {
+      "id": "AG", "domain": "customer refunds (AgentGuard)",
+      "text": "Every refund case starts when a customer request is received. Staff must look up the order before the refund policy is checked for it. A refund may only be issued after the refund policy has been checked. No single refund may exceed 5,000 rupees. An order is refunded at most once. A request is either refunded or rejected, never both. After a refund is issued, the customer must be emailed about it, and likewise after a rejection. Customers usually receive their money within five working days.",
+      "activities": [
+        {"name": "receive_request", "description": "the customer's request arrives"},
+        {"name": "lookup_order", "description": "the order is looked up"},
+        {"name": "check_policy", "description": "the refund policy is checked for the order"},
+        {"name": "issue_refund", "description": "money is refunded", "attrs": ["amount"]},
+        {"name": "reject_refund", "description": "the refund request is rejected"},
+        {"name": "email_customer", "description": "the customer is emailed"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "receive_request"},
+        {"t": "PRECEDENCE", "a": "lookup_order", "b": "check_policy"},
+        {"t": "PRECEDENCE", "a": "check_policy", "b": "issue_refund"},
+        {"t": "MAX_VALUE", "a": "issue_refund", "attr": "amount", "value": 5000},
+        {"t": "AT_MOST_ONE", "a": "issue_refund"},
+        {"t": "NOT_COEXISTENCE", "a": "issue_refund", "b": "reject_refund"},
+        {"t": "RESPONSE", "a": "issue_refund", "b": "email_customer"},
+        {"t": "RESPONSE", "a": "reject_refund", "b": "email_customer"}
+      ],
+      "valid": [
+        [{"a": "receive_request"}, {"a": "lookup_order"}, {"a": "check_policy"}, {"a": "issue_refund", "amount": 800}, {"a": "email_customer"}],
+        [{"a": "receive_request"}, {"a": "lookup_order"}, {"a": "check_policy"}, {"a": "reject_refund"}, {"a": "email_customer"}]
+      ]
+    }
+  ]
+}

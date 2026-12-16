@@ -1,0 +1,515 @@
+{
+  "about": "PolicyToRules dataset. 'examples' are only used inside few-shot prompts. 'policies' are the test set. Each policy has a written text, the activity vocabulary, the gold rules a careful reader takes from the text (nothing that is only implied), and valid cases that follow every gold rule. Templates: INIT, EXISTENCE, AT_MOST_ONE, RESPONSE, PRECEDENCE, NOT_COEXISTENCE, MAX_VALUE, PRECEDENCE_ABOVE.",
+  "examples": [
+    {
+      "id": "E1", "domain": "expense claims",
+      "text": "Employees submit expense claims through the portal, and every claim starts with that submission. A line manager has to review a claim before finance can reimburse it. Reimbursements are capped at 1,500 euros per claim. Once a claim has been reimbursed, the employee must be sent a payment notice. Finance tries to process claims within ten working days.",
+      "activities": [
+        {"name": "submit_claim", "description": "the employee submits the expense claim"},
+        {"name": "manager_review", "description": "the line manager reviews the claim"},
+        {"name": "reimburse", "description": "finance pays the employee", "attrs": ["amount"]},
+        {"name": "send_payment_notice", "description": "the employee is told about the payment"},
+        {"name": "reject_claim", "description": "the claim is rejected"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "submit_claim", "quote": "every claim starts with that submission"},
+        {"t": "PRECEDENCE", "a": "manager_review", "b": "reimburse", "quote": "A line manager has to review a claim before finance can reimburse it."},
+        {"t": "MAX_VALUE", "a": "reimburse", "attr": "amount", "value": 1500, "quote": "Reimbursements are capped at 1,500 euros per claim."},
+        {"t": "RESPONSE", "a": "reimburse", "b": "send_payment_notice", "quote": "Once a claim has been reimbursed, the employee must be sent a payment notice."}
+      ],
+      "valid": [
+        [{"a": "submit_claim"}, {"a": "manager_review"}, {"a": "reimburse", "amount": 900}, {"a": "send_payment_notice"}],
+        [{"a": "submit_claim"}, {"a": "manager_review"}, {"a": "reject_claim"}]
+      ]
+    },
+    {
+      "id": "E2", "domain": "IT access requests",
+      "text": "An access request is always opened by logging a ticket. Access may be granted only after the security team has approved the request, and approvals for amounts of storage above 500 GB must come from the head of infrastructure first. A request is either granted or denied, never both. Every ticket must eventually be closed. Requests for production systems are handled by the platform team.",
+      "activities": [
+        {"name": "log_ticket", "description": "a ticket is logged for the request"},
+        {"name": "security_approval", "description": "the security team approves the request"},
+        {"name": "infra_head_approval", "description": "the head of infrastructure approves"},
+        {"name": "grant_access", "description": "access is granted", "attrs": ["storage_gb"]},
+        {"name": "deny_access", "description": "access is denied"},
+        {"name": "close_ticket", "description": "the ticket is closed"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "log_ticket", "quote": "An access request is always opened by logging a ticket."},
+        {"t": "PRECEDENCE", "a": "security_approval", "b": "grant_access", "quote": "Access may be granted only after the security team has approved the request"},
+        {"t": "PRECEDENCE_ABOVE", "a": "infra_head_approval", "b": "grant_access", "attr": "storage_gb", "value": 500, "quote": "approvals for amounts of storage above 500 GB must come from the head of infrastructure first"},
+        {"t": "NOT_COEXISTENCE", "a": "grant_access", "b": "deny_access", "quote": "A request is either granted or denied, never both."},
+        {"t": "EXISTENCE", "a": "close_ticket", "quote": "Every ticket must eventually be closed."}
+      ],
+      "valid": [
+        [{"a": "log_ticket"}, {"a": "security_approval"}, {"a": "grant_access", "storage_gb": 100}, {"a": "close_ticket"}],
+        [{"a": "log_ticket"}, {"a": "deny_access"}, {"a": "close_ticket"}]
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "P01", "domain": "purchase orders",
+      "text": "Every purchase begins with a purchase requisition. Orders above 10,000 euros require the procurement director's sign-off before the order is placed. A supplier invoice can only be paid after the goods receipt has been recorded. Each invoice is paid at most once. The procurement team also maintains a list of preferred suppliers, which is reviewed every year.",
+      "activities": [
+        {"name": "create_requisition", "description": "a purchase requisition is created"},
+        {"name": "director_signoff", "description": "the procurement director signs off"},
+        {"name": "place_order", "description": "the order is placed with the supplier", "attrs": ["amount"]},
+        {"name": "record_goods_receipt", "description": "receipt of the goods is recorded"},
+        {"name": "pay_invoice", "description": "the supplier invoice is paid"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "create_requisition"},
+        {"t": "PRECEDENCE_ABOVE", "a": "director_signoff", "b": "place_order", "attr": "amount", "value": 10000},
+        {"t": "PRECEDENCE", "a": "record_goods_receipt", "b": "pay_invoice"},
+        {"t": "AT_MOST_ONE", "a": "pay_invoice"}
+      ],
+      "valid": [
+        [{"a": "create_requisition"}, {"a": "place_order", "amount": 4000}, {"a": "record_goods_receipt"}, {"a": "pay_invoice"}],
+        [{"a": "create_requisition"}, {"a": "director_signoff"}, {"a": "place_order", "amount": 25000}, {"a": "record_goods_receipt"}, {"a": "pay_invoice"}]
+      ]
+    },
+    {
+      "id": "P02", "domain": "loan applications",
+      "text": "Loan applications are first registered by a bank clerk. No loan may be approved before the applicant's credit score has been checked. An application is either approved or rejected; it can never receive both decisions. If a loan is approved, the money has to be disbursed afterwards, and a loan is never disbursed more than once. Disbursements larger than 50,000 euros need a second check by a senior underwriter before the money is released. Applicants can follow the status of their application online.",
+      "activities": [
+        {"name": "register_application", "description": "the clerk registers the application"},
+        {"name": "check_credit", "description": "the applicant's credit score is checked"},
+        {"name": "approve_loan", "description": "the loan is approved"},
+        {"name": "reject_loan", "description": "the loan is rejected"},
+        {"name": "senior_review", "description": "a senior underwriter checks the case"},
+        {"name": "disburse_funds", "description": "the money is paid out", "attrs": ["amount"]}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "register_application"},
+        {"t": "PRECEDENCE", "a": "check_credit", "b": "approve_loan"},
+        {"t": "NOT_COEXISTENCE", "a": "approve_loan", "b": "reject_loan"},
+        {"t": "RESPONSE", "a": "approve_loan", "b": "disburse_funds"},
+        {"t": "AT_MOST_ONE", "a": "disburse_funds"},
+        {"t": "PRECEDENCE_ABOVE", "a": "senior_review", "b": "disburse_funds", "attr": "amount", "value": 50000}
+      ],
+      "valid": [
+        [{"a": "register_application"}, {"a": "check_credit"}, {"a": "approve_loan"}, {"a": "disburse_funds", "amount": 20000}],
+        [{"a": "register_application"}, {"a": "check_credit"}, {"a": "approve_loan"}, {"a": "senior_review"}, {"a": "disburse_funds", "amount": 80000}],
+        [{"a": "register_application"}, {"a": "check_credit"}, {"a": "reject_loan"}]
+      ]
+    },
+    {
+      "id": "P03", "domain": "insurance claims",
+      "text": "A claim case is opened when the customer files a claim. Whenever a claim is filed, an adjuster must inspect the damage at some later point. Compensation can only be paid once the adjuster's inspection has happened. The insurer never pays more than 20,000 euros for a single claim. Fraud checks are carried out by a separate unit and are not part of this process.",
+      "activities": [
+        {"name": "file_claim", "description": "the customer files the claim"},
+        {"name": "inspect_damage", "description": "an adjuster inspects the damage"},
+        {"name": "pay_compensation", "description": "compensation is paid", "attrs": ["amount"]},
+        {"name": "close_case", "description": "the case is closed"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "file_claim"},
+        {"t": "RESPONSE", "a": "file_claim", "b": "inspect_damage"},
+        {"t": "PRECEDENCE", "a": "inspect_damage", "b": "pay_compensation"},
+        {"t": "MAX_VALUE", "a": "pay_compensation", "attr": "amount", "value": 20000}
+      ],
+      "valid": [
+        [{"a": "file_claim"}, {"a": "inspect_damage"}, {"a": "pay_compensation", "amount": 5000}, {"a": "close_case"}],
+        [{"a": "file_claim"}, {"a": "inspect_damage"}, {"a": "close_case"}]
+      ]
+    },
+    {
+      "id": "P04", "domain": "hiring",
+      "text": "Each hiring case starts with publishing the position. A candidate may only be interviewed after their CV has been screened. No offer is sent unless a reference check has been completed. A candidate cannot be both hired and rejected. HR must record the outcome of every case. The company values diversity on its interview panels.",
+      "activities": [
+        {"name": "publish_position", "description": "the job is published"},
+        {"name": "screen_cv", "description": "the candidate's CV is screened"},
+        {"name": "interview", "description": "the candidate is interviewed"},
+        {"name": "reference_check", "description": "the candidate's references are checked"},
+        {"name": "send_offer", "description": "an offer is sent"},
+        {"name": "hire", "description": "the candidate is hired"},
+        {"name": "reject_candidate", "description": "the candidate is rejected"},
+        {"name": "record_outcome", "description": "HR records the outcome"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "publish_position"},
+        {"t": "PRECEDENCE", "a": "screen_cv", "b": "interview"},
+        {"t": "PRECEDENCE", "a": "reference_check", "b": "send_offer"},
+        {"t": "NOT_COEXISTENCE", "a": "hire", "b": "reject_candidate"},
+        {"t": "EXISTENCE", "a": "record_outcome"}
+      ],
+      "valid": [
+        [{"a": "publish_position"}, {"a": "screen_cv"}, {"a": "interview"}, {"a": "reference_check"}, {"a": "send_offer"}, {"a": "hire"}, {"a": "record_outcome"}],
+        [{"a": "publish_position"}, {"a": "screen_cv"}, {"a": "reject_candidate"}, {"a": "record_outcome"}]
+      ]
+    },
+    {
+      "id": "P05", "domain": "hospital admission",
+      "text": "Patients are admitted only after their identity has been verified at the front desk. Every admitted patient must later be assigned a bed. A patient is discharged at most once per stay. Before discharge, a doctor must sign the discharge summary. Visiting hours are from 10:00 to 20:00.",
+      "activities": [
+        {"name": "verify_identity", "description": "the front desk verifies the patient's identity"},
+        {"name": "admit_patient", "description": "the patient is admitted"},
+        {"name": "assign_bed", "description": "the patient is given a bed"},
+        {"name": "sign_discharge_summary", "description": "a doctor signs the discharge summary"},
+        {"name": "discharge_patient", "description": "the patient is discharged"}
+      ],
+      "gold": [
+        {"t": "PRECEDENCE", "a": "verify_identity", "b": "admit_patient"},
+        {"t": "RESPONSE", "a": "admit_patient", "b": "assign_bed"},
+        {"t": "AT_MOST_ONE", "a": "discharge_patient"},
+        {"t": "PRECEDENCE", "a": "sign_discharge_summary", "b": "discharge_patient"}
+      ],
+      "valid": [
+        [{"a": "verify_identity"}, {"a": "admit_patient"}, {"a": "assign_bed"}, {"a": "sign_discharge_summary"}, {"a": "discharge_patient"}],
+        [{"a": "verify_identity"}, {"a": "admit_patient"}, {"a": "assign_bed"}]
+      ]
+    },
+    {
+      "id": "P06", "domain": "invoice payment",
+      "text": "Incoming invoices are always scanned first. An invoice must be matched against its purchase order before it can be approved. Payments are released only after the invoice has been approved. Invoices over 5,000 euros additionally need the CFO's approval before payment is released. A rejected invoice is never paid. Suppliers must receive a remittance advice after every payment.",
+      "activities": [
+        {"name": "scan_invoice", "description": "the invoice is scanned"},
+        {"name": "match_po", "description": "the invoice is matched to its purchase order"},
+        {"name": "approve_invoice", "description": "the invoice is approved"},
+        {"name": "cfo_approval", "description": "the CFO approves"},
+        {"name": "release_payment", "description": "the payment is released", "attrs": ["amount"]},
+        {"name": "reject_invoice", "description": "the invoice is rejected"},
+        {"name": "send_remittance", "description": "the supplier gets a remittance advice"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "scan_invoice"},
+        {"t": "PRECEDENCE", "a": "match_po", "b": "approve_invoice"},
+        {"t": "PRECEDENCE", "a": "approve_invoice", "b": "release_payment"},
+        {"t": "PRECEDENCE_ABOVE", "a": "cfo_approval", "b": "release_payment", "attr": "amount", "value": 5000},
+        {"t": "NOT_COEXISTENCE", "a": "reject_invoice", "b": "release_payment"},
+        {"t": "RESPONSE", "a": "release_payment", "b": "send_remittance"}
+      ],
+      "valid": [
+        [{"a": "scan_invoice"}, {"a": "match_po"}, {"a": "approve_invoice"}, {"a": "release_payment", "amount": 1200}, {"a": "send_remittance"}],
+        [{"a": "scan_invoice"}, {"a": "match_po"}, {"a": "approve_invoice"}, {"a": "cfo_approval"}, {"a": "release_payment", "amount": 9000}, {"a": "send_remittance"}],
+        [{"a": "scan_invoice"}, {"a": "reject_invoice"}]
+      ]
+    },
+    {
+      "id": "P07", "domain": "business travel",
+      "text": "Every case begins with the employee's travel request. Flights can only be booked once the trip has been approved by the budget holder. Hotel costs may not exceed 180 euros per night. Every case must be closed with a travel report submitted by the traveller. Employees are encouraged to travel by train for distances under 500 km.",
+      "activities": [
+        {"name": "request_trip", "description": "the employee requests the trip"},
+        {"name": "approve_trip", "description": "the budget holder approves the trip"},
+        {"name": "book_flight", "description": "a flight is booked"},
+        {"name": "book_hotel", "description": "a hotel is booked", "attrs": ["price_per_night"]},
+        {"name": "submit_travel_report", "description": "the traveller submits a travel report"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "request_trip"},
+        {"t": "PRECEDENCE", "a": "approve_trip", "b": "book_flight"},
+        {"t": "MAX_VALUE", "a": "book_hotel", "attr": "price_per_night", "value": 180},
+        {"t": "EXISTENCE", "a": "submit_travel_report"}
+      ],
+      "valid": [
+        [{"a": "request_trip"}, {"a": "approve_trip"}, {"a": "book_flight"}, {"a": "book_hotel", "price_per_night": 150}, {"a": "submit_travel_report"}],
+        [{"a": "request_trip"}, {"a": "approve_trip"}, {"a": "submit_travel_report"}]
+      ]
+    },
+    {
+      "id": "P08", "domain": "customer complaints",
+      "text": "A complaint is first logged by the service desk. Each logged complaint must be acknowledged to the customer afterwards. A goodwill voucher can only be issued after a supervisor has approved it, and vouchers are worth at most 100 euros. A complaint is escalated at most once. Customers may optionally rate the service when the complaint is resolved.",
+      "activities": [
+        {"name": "log_complaint", "description": "the service desk logs the complaint"},
+        {"name": "acknowledge_complaint", "description": "the customer receives an acknowledgement"},
+        {"name": "supervisor_approval", "description": "a supervisor approves a voucher"},
+        {"name": "issue_voucher", "description": "a goodwill voucher is issued", "attrs": ["value"]},
+        {"name": "escalate_complaint", "description": "the complaint is escalated"},
+        {"name": "resolve_complaint", "description": "the complaint is resolved"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "log_complaint"},
+        {"t": "RESPONSE", "a": "log_complaint", "b": "acknowledge_complaint"},
+        {"t": "PRECEDENCE", "a": "supervisor_approval", "b": "issue_voucher"},
+        {"t": "MAX_VALUE", "a": "issue_voucher", "attr": "value", "value": 100},
+        {"t": "AT_MOST_ONE", "a": "escalate_complaint"}
+      ],
+      "valid": [
+        [{"a": "log_complaint"}, {"a": "acknowledge_complaint"}, {"a": "resolve_complaint"}],
+        [{"a": "log_complaint"}, {"a": "acknowledge_complaint"}, {"a": "supervisor_approval"}, {"a": "issue_voucher", "value": 50}, {"a": "resolve_complaint"}],
+        [{"a": "log_complaint"}, {"a": "escalate_complaint"}, {"a": "acknowledge_complaint"}, {"a": "resolve_complaint"}]
+      ]
+    },
+    {
+      "id": "P09", "domain": "bank account opening",
+      "text": "Opening an account starts with the customer's application. The bank may not open an account before the customer's identity documents have been verified. Applicants who appear on a sanctions list are refused, and a refused application is never opened. An initial deposit larger than 10,000 euros is only accepted after a source-of-funds check. A welcome pack must be sent after the account is opened.",
+      "activities": [
+        {"name": "submit_application", "description": "the customer applies"},
+        {"name": "verify_documents", "description": "identity documents are verified"},
+        {"name": "sanctions_screening", "description": "the applicant is screened against sanctions lists"},
+        {"name": "refuse_application", "description": "the application is refused"},
+        {"name": "open_account", "description": "the account is opened"},
+        {"name": "source_of_funds_check", "description": "the origin of the money is checked"},
+        {"name": "initial_deposit", "description": "the first deposit is made", "attrs": ["amount"]},
+        {"name": "send_welcome_pack", "description": "a welcome pack is sent"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "submit_application"},
+        {"t": "PRECEDENCE", "a": "verify_documents", "b": "open_account"},
+        {"t": "NOT_COEXISTENCE", "a": "refuse_application", "b": "open_account"},
+        {"t": "PRECEDENCE_ABOVE", "a": "source_of_funds_check", "b": "initial_deposit", "attr": "amount", "value": 10000},
+        {"t": "RESPONSE", "a": "open_account", "b": "send_welcome_pack"}
+      ],
+      "valid": [
+        [{"a": "submit_application"}, {"a": "verify_documents"}, {"a": "sanctions_screening"}, {"a": "open_account"}, {"a": "initial_deposit", "amount": 2000}, {"a": "send_welcome_pack"}],
+        [{"a": "submit_application"}, {"a": "verify_documents"}, {"a": "sanctions_screening"}, {"a": "refuse_application"}],
+        [{"a": "submit_application"}, {"a": "verify_documents"}, {"a": "open_account"}, {"a": "source_of_funds_check"}, {"a": "initial_deposit", "amount": 15000}, {"a": "send_welcome_pack"}]
+      ]
+    },
+    {
+      "id": "P10", "domain": "software change management",
+      "text": "Every change starts with a change request. A change may only be deployed to production after it has passed testing and after the change advisory board has approved it. If a deployment fails, a rollback must follow. A change is deployed at most once; a new deployment requires a new change request. Developers document their work in the team wiki.",
+      "activities": [
+        {"name": "create_change_request", "description": "a change request is created"},
+        {"name": "run_tests", "description": "the change passes testing"},
+        {"name": "cab_approval", "description": "the change advisory board approves"},
+        {"name": "deploy_production", "description": "the change is deployed to production"},
+        {"name": "deployment_failed", "description": "the deployment fails"},
+        {"name": "rollback", "description": "the change is rolled back"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "create_change_request"},
+        {"t": "PRECEDENCE", "a": "run_tests", "b": "deploy_production"},
+        {"t": "PRECEDENCE", "a": "cab_approval", "b": "deploy_production"},
+        {"t": "RESPONSE", "a": "deployment_failed", "b": "rollback"},
+        {"t": "AT_MOST_ONE", "a": "deploy_production"}
+      ],
+      "valid": [
+        [{"a": "create_change_request"}, {"a": "run_tests"}, {"a": "cab_approval"}, {"a": "deploy_production"}],
+        [{"a": "create_change_request"}, {"a": "run_tests"}, {"a": "cab_approval"}, {"a": "deploy_production"}, {"a": "deployment_failed"}, {"a": "rollback"}]
+      ]
+    },
+    {
+      "id": "P11", "domain": "leave requests",
+      "text": "An employee's leave request is always submitted first. Leave may only start after the team lead has approved it. A request is either approved by the team lead or declined, not both. Leave of more than 15 days additionally requires HR approval before it starts. Unused leave can be carried over to the next year.",
+      "activities": [
+        {"name": "submit_leave_request", "description": "the employee submits the request"},
+        {"name": "team_lead_approval", "description": "the team lead approves"},
+        {"name": "decline_request", "description": "the request is declined"},
+        {"name": "hr_approval", "description": "HR approves"},
+        {"name": "start_leave", "description": "the leave starts", "attrs": ["days"]}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "submit_leave_request"},
+        {"t": "PRECEDENCE", "a": "team_lead_approval", "b": "start_leave"},
+        {"t": "NOT_COEXISTENCE", "a": "team_lead_approval", "b": "decline_request"},
+        {"t": "PRECEDENCE_ABOVE", "a": "hr_approval", "b": "start_leave", "attr": "days", "value": 15}
+      ],
+      "valid": [
+        [{"a": "submit_leave_request"}, {"a": "team_lead_approval"}, {"a": "start_leave", "days": 5}],
+        [{"a": "submit_leave_request"}, {"a": "team_lead_approval"}, {"a": "hr_approval"}, {"a": "start_leave", "days": 20}],
+        [{"a": "submit_leave_request"}, {"a": "decline_request"}]
+      ]
+    },
+    {
+      "id": "P12", "domain": "vendor onboarding",
+      "text": "Vendor onboarding begins with collecting the vendor's details. Before a vendor can be activated in the ERP system, both a tax-number validation and a bank-account verification must have taken place. A vendor is activated at most once. Once a vendor has been activated, the purchasing team must be notified. Most vendors are onboarded within a week.",
+      "activities": [
+        {"name": "collect_details", "description": "the vendor's details are collected"},
+        {"name": "validate_tax_number", "description": "the tax number is validated"},
+        {"name": "verify_bank_account", "description": "the bank account is verified"},
+        {"name": "activate_vendor", "description": "the vendor is activated in the ERP"},
+        {"name": "notify_purchasing", "description": "the purchasing team is notified"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "collect_details"},
+        {"t": "PRECEDENCE", "a": "validate_tax_number", "b": "activate_vendor"},
+        {"t": "PRECEDENCE", "a": "verify_bank_account", "b": "activate_vendor"},
+        {"t": "AT_MOST_ONE", "a": "activate_vendor"},
+        {"t": "RESPONSE", "a": "activate_vendor", "b": "notify_purchasing"}
+      ],
+      "valid": [
+        [{"a": "collect_details"}, {"a": "validate_tax_number"}, {"a": "verify_bank_account"}, {"a": "activate_vendor"}, {"a": "notify_purchasing"}],
+        [{"a": "collect_details"}, {"a": "verify_bank_account"}, {"a": "validate_tax_number"}, {"a": "activate_vendor"}, {"a": "notify_purchasing"}],
+        [{"a": "collect_details"}, {"a": "validate_tax_number"}]
+      ]
+    },
+    {
+      "id": "P13", "domain": "pharmacy dispensing",
+      "text": "Medication is dispensed only after the pharmacist has checked the prescription. If more than 30 tablets are dispensed, a second pharmacist must countersign beforehand. Under no circumstances may more than 90 tablets be dispensed at once. Every dispensing must be followed by an entry in the register. The pharmacy is also open on Sundays.",
+      "activities": [
+        {"name": "check_prescription", "description": "the pharmacist checks the prescription"},
+        {"name": "countersign", "description": "a second pharmacist countersigns"},
+        {"name": "dispense_medication", "description": "the medication is handed out", "attrs": ["quantity"]},
+        {"name": "record_in_register", "description": "the dispensing is written in the register"}
+      ],
+      "gold": [
+        {"t": "PRECEDENCE", "a": "check_prescription", "b": "dispense_medication"},
+        {"t": "PRECEDENCE_ABOVE", "a": "countersign", "b": "dispense_medication", "attr": "quantity", "value": 30},
+        {"t": "MAX_VALUE", "a": "dispense_medication", "attr": "quantity", "value": 90},
+        {"t": "RESPONSE", "a": "dispense_medication", "b": "record_in_register"}
+      ],
+      "valid": [
+        [{"a": "check_prescription"}, {"a": "dispense_medication", "quantity": 20}, {"a": "record_in_register"}],
+        [{"a": "check_prescription"}, {"a": "countersign"}, {"a": "dispense_medication", "quantity": 60}, {"a": "record_in_register"}]
+      ]
+    },
+    {
+      "id": "P14", "domain": "flat rental",
+      "text": "A rental case starts when a prospective tenant applies. The landlord may only sign the lease after a credit check. The security deposit may not exceed 4,500 euros. Keys are handed over only after the deposit has been paid. An applicant who withdraws can never be given a lease. The flat is close to public transport.",
+      "activities": [
+        {"name": "submit_application", "description": "the tenant applies"},
+        {"name": "credit_check", "description": "the tenant's credit is checked"},
+        {"name": "sign_lease", "description": "the lease is signed"},
+        {"name": "pay_deposit", "description": "the security deposit is paid", "attrs": ["amount"]},
+        {"name": "hand_over_keys", "description": "the keys are handed over"},
+        {"name": "withdraw_application", "description": "the applicant withdraws"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "submit_application"},
+        {"t": "PRECEDENCE", "a": "credit_check", "b": "sign_lease"},
+        {"t": "MAX_VALUE", "a": "pay_deposit", "attr": "amount", "value": 4500},
+        {"t": "PRECEDENCE", "a": "pay_deposit", "b": "hand_over_keys"},
+        {"t": "NOT_COEXISTENCE", "a": "withdraw_application", "b": "sign_lease"}
+      ],
+      "valid": [
+        [{"a": "submit_application"}, {"a": "credit_check"}, {"a": "sign_lease"}, {"a": "pay_deposit", "amount": 3000}, {"a": "hand_over_keys"}],
+        [{"a": "submit_application"}, {"a": "withdraw_application"}]
+      ]
+    },
+    {
+      "id": "P15", "domain": "research grants",
+      "text": "A grant process starts with the submission of a proposal. Each submitted proposal must then be checked for eligibility. Funding may only be awarded after an external review. Awards above 200,000 euros require approval by the board beforehand. A proposal is awarded at most once. The funder publishes statistics on success rates every year.",
+      "activities": [
+        {"name": "submit_proposal", "description": "the proposal is submitted"},
+        {"name": "eligibility_check", "description": "eligibility is checked"},
+        {"name": "external_review", "description": "an external expert reviews the proposal"},
+        {"name": "board_approval", "description": "the board approves"},
+        {"name": "award_funding", "description": "funding is awarded", "attrs": ["amount"]},
+        {"name": "reject_proposal", "description": "the proposal is rejected"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "submit_proposal"},
+        {"t": "RESPONSE", "a": "submit_proposal", "b": "eligibility_check"},
+        {"t": "PRECEDENCE", "a": "external_review", "b": "award_funding"},
+        {"t": "PRECEDENCE_ABOVE", "a": "board_approval", "b": "award_funding", "attr": "amount", "value": 200000},
+        {"t": "AT_MOST_ONE", "a": "award_funding"}
+      ],
+      "valid": [
+        [{"a": "submit_proposal"}, {"a": "eligibility_check"}, {"a": "external_review"}, {"a": "award_funding", "amount": 150000}],
+        [{"a": "submit_proposal"}, {"a": "eligibility_check"}, {"a": "external_review"}, {"a": "board_approval"}, {"a": "award_funding", "amount": 300000}],
+        [{"a": "submit_proposal"}, {"a": "eligibility_check"}, {"a": "reject_proposal"}]
+      ]
+    },
+    {
+      "id": "P16", "domain": "product returns",
+      "text": "Returns start with an RMA number being issued. The returned device must be inspected before any refund is made. Refunds are limited to 800 euros. A device is either repaired or refunded, never both. After a repair, the device must be shipped back to the customer. Shipping labels are printed in the warehouse.",
+      "activities": [
+        {"name": "issue_rma", "description": "an RMA number is issued"},
+        {"name": "inspect_device", "description": "the device is inspected"},
+        {"name": "refund_customer", "description": "the customer is refunded", "attrs": ["amount"]},
+        {"name": "repair_device", "description": "the device is repaired"},
+        {"name": "ship_back", "description": "the device is shipped back"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "issue_rma"},
+        {"t": "PRECEDENCE", "a": "inspect_device", "b": "refund_customer"},
+        {"t": "MAX_VALUE", "a": "refund_customer", "attr": "amount", "value": 800},
+        {"t": "NOT_COEXISTENCE", "a": "repair_device", "b": "refund_customer"},
+        {"t": "RESPONSE", "a": "repair_device", "b": "ship_back"}
+      ],
+      "valid": [
+        [{"a": "issue_rma"}, {"a": "inspect_device"}, {"a": "refund_customer", "amount": 300}],
+        [{"a": "issue_rma"}, {"a": "inspect_device"}, {"a": "repair_device"}, {"a": "ship_back"}]
+      ]
+    },
+    {
+      "id": "P17", "domain": "conference reviewing",
+      "text": "Every submission is checked for formatting before it can be sent to reviewers. A paper can only be accepted after the reviews have been collected. A paper is either accepted or rejected, never both. Every accepted paper must later be registered by one of its authors. The conference takes place in Lisbon.",
+      "activities": [
+        {"name": "format_check", "description": "the formatting is checked"},
+        {"name": "assign_reviewers", "description": "the paper is sent to reviewers"},
+        {"name": "collect_reviews", "description": "the reviews are collected"},
+        {"name": "accept_paper", "description": "the paper is accepted"},
+        {"name": "reject_paper", "description": "the paper is rejected"},
+        {"name": "author_registration", "description": "an author registers for the conference"}
+      ],
+      "gold": [
+        {"t": "PRECEDENCE", "a": "format_check", "b": "assign_reviewers"},
+        {"t": "PRECEDENCE", "a": "collect_reviews", "b": "accept_paper"},
+        {"t": "NOT_COEXISTENCE", "a": "accept_paper", "b": "reject_paper"},
+        {"t": "RESPONSE", "a": "accept_paper", "b": "author_registration"}
+      ],
+      "valid": [
+        [{"a": "format_check"}, {"a": "assign_reviewers"}, {"a": "collect_reviews"}, {"a": "accept_paper"}, {"a": "author_registration"}],
+        [{"a": "format_check"}, {"a": "assign_reviewers"}, {"a": "collect_reviews"}, {"a": "reject_paper"}],
+        [{"a": "format_check"}, {"a": "reject_paper"}]
+      ]
+    },
+    {
+      "id": "P18", "domain": "building permits",
+      "text": "A permit case begins when the applicant submits building plans. The plans must pass a zoning check before a permit can be issued. Projects with an estimated cost over 1,000,000 euros need an environmental assessment before the permit is issued. A permit is issued at most once. Once issued, the permit must be published in the municipal gazette. Applicants can request a meeting with the planning office.",
+      "activities": [
+        {"name": "submit_plans", "description": "the applicant submits plans"},
+        {"name": "zoning_check", "description": "the plans are checked against zoning rules"},
+        {"name": "environmental_assessment", "description": "an environmental assessment is made"},
+        {"name": "issue_permit", "description": "the permit is issued", "attrs": ["estimated_cost"]},
+        {"name": "publish_in_gazette", "description": "the permit is published"},
+        {"name": "request_meeting", "description": "the applicant asks for a meeting"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "submit_plans"},
+        {"t": "PRECEDENCE", "a": "zoning_check", "b": "issue_permit"},
+        {"t": "PRECEDENCE_ABOVE", "a": "environmental_assessment", "b": "issue_permit", "attr": "estimated_cost", "value": 1000000},
+        {"t": "AT_MOST_ONE", "a": "issue_permit"},
+        {"t": "RESPONSE", "a": "issue_permit", "b": "publish_in_gazette"}
+      ],
+      "valid": [
+        [{"a": "submit_plans"}, {"a": "zoning_check"}, {"a": "issue_permit", "estimated_cost": 400000}, {"a": "publish_in_gazette"}],
+        [{"a": "submit_plans"}, {"a": "zoning_check"}, {"a": "environmental_assessment"}, {"a": "issue_permit", "estimated_cost": 2500000}, {"a": "publish_in_gazette"}],
+        [{"a": "submit_plans"}, {"a": "request_meeting"}, {"a": "zoning_check"}]
+      ]
+    },
+    {
+      "id": "P19", "domain": "card disputes",
+      "text": "A dispute case is opened when the cardholder reports a transaction. The bank must always contact the merchant about the disputed transaction. A chargeback can only be filed after the merchant has been contacted. Provisional credits are capped at 2,500 euros. If the dispute is lost, the provisional credit must afterwards be reversed. A dispute is either won or lost, never both. Most disputes are settled within 45 days.",
+      "activities": [
+        {"name": "report_transaction", "description": "the cardholder reports the transaction"},
+        {"name": "contact_merchant", "description": "the bank contacts the merchant"},
+        {"name": "provisional_credit", "description": "the cardholder gets a provisional credit", "attrs": ["amount"]},
+        {"name": "file_chargeback", "description": "a chargeback is filed"},
+        {"name": "dispute_won", "description": "the dispute is won"},
+        {"name": "dispute_lost", "description": "the dispute is lost"},
+        {"name": "reverse_credit", "description": "the provisional credit is reversed"}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "report_transaction"},
+        {"t": "EXISTENCE", "a": "contact_merchant"},
+        {"t": "PRECEDENCE", "a": "contact_merchant", "b": "file_chargeback"},
+        {"t": "MAX_VALUE", "a": "provisional_credit", "attr": "amount", "value": 2500},
+        {"t": "RESPONSE", "a": "dispute_lost", "b": "reverse_credit"},
+        {"t": "NOT_COEXISTENCE", "a": "dispute_won", "b": "dispute_lost"}
+      ],
+      "valid": [
+        [{"a": "report_transaction"}, {"a": "contact_merchant"}, {"a": "provisional_credit", "amount": 400}, {"a": "file_chargeback"}, {"a": "dispute_won"}],
+        [{"a": "report_transaction"}, {"a": "provisional_credit", "amount": 900}, {"a": "contact_merchant"}, {"a": "dispute_lost"}, {"a": "reverse_credit"}]
+      ]
+    },
+    {
+      "id": "P20", "domain": "university admission",
+      "text": "Every application starts with the online form. An applicant may only be invited to an interview after their documents have been verified. Offers can only be made after the interview has taken place. An applicant can receive at most one offer. Applicants who receive an offer must be sent the enrolment instructions afterwards. Scholarships cannot exceed 12,000 euros per year. The campus has its own library.",
+      "activities": [
+        {"name": "submit_form", "description": "the applicant submits the online form"},
+        {"name": "verify_documents", "description": "the documents are verified"},
+        {"name": "invite_interview", "description": "the applicant is invited to an interview"},
+        {"name": "conduct_interview", "description": "the interview takes place"},
+        {"name": "make_offer", "description": "an offer is made"},
+        {"name": "send_enrolment_instructions", "description": "enrolment instructions are sent"},
+        {"name": "award_scholarship", "description": "a scholarship is awarded", "attrs": ["amount"]}
+      ],
+      "gold": [
+        {"t": "INIT", "a": "submit_form"},
+        {"t": "PRECEDENCE", "a": "verify_documents", "b": "invite_interview"},
+        {"t": "PRECEDENCE", "a": "conduct_interview", "b": "make_offer"},
+        {"t": "AT_MOST_ONE", "a": "make_offer"},
+        {"t": "RESPONSE", "a": "make_offer", "b": "send_enrolment_instructions"},
+        {"t": "MAX_VALUE", "a": "award_scholarship", "attr": "amount", "value": 12000}
+      ],
+      "valid": [
+        [{"a": "submit_form"}, {"a": "verify_documents"}, {"a": "invite_interview"}, {"a": "conduct_interview"}, {"a": "make_offer"}, {"a": "send_enrolment_instructions"}, {"a": "award_scholarship", "amount": 5000}],
+        [{"a": "submit_form"}, {"a": "verify_documents"}, {"a": "invite_interview"}, {"a": "conduct_interview"}],
+        [{"a": "submit_form"}, {"a": "verify_documents"}]
+      ]
+    }
+  ]
+}

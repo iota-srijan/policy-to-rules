@@ -1,0 +1,874 @@
+policy,condition,rep,template,rule,found
+P01,ZERO_SHOT,1,INIT,"INIT(create_requisition)",true
+P01,ZERO_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(director_signoff, place_order, amount, 10000)",false
+P01,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(record_goods_receipt, pay_invoice)",false
+P01,ZERO_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(pay_invoice)",false
+P01,FEW_SHOT,1,INIT,"INIT(create_requisition)",true
+P01,FEW_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(director_signoff, place_order, amount, 10000)",false
+P01,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(record_goods_receipt, pay_invoice)",true
+P01,FEW_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(pay_invoice)",true
+P01,FEW_SHOT_QUOTED,1,INIT,"INIT(create_requisition)",true
+P01,FEW_SHOT_QUOTED,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(director_signoff, place_order, amount, 10000)",false
+P01,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(record_goods_receipt, pay_invoice)",true
+P01,FEW_SHOT_QUOTED,1,AT_MOST_ONE,"AT_MOST_ONE(pay_invoice)",true
+P02,ZERO_SHOT,1,INIT,"INIT(register_application)",true
+P02,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(check_credit, approve_loan)",false
+P02,ZERO_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(approve_loan, reject_loan)",true
+P02,ZERO_SHOT,1,RESPONSE,"RESPONSE(approve_loan, disburse_funds)",false
+P02,ZERO_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(disburse_funds)",true
+P02,ZERO_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(senior_review, disburse_funds, amount, 50000)",true
+P02,FEW_SHOT,1,INIT,"INIT(register_application)",true
+P02,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(check_credit, approve_loan)",false
+P02,FEW_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(approve_loan, reject_loan)",true
+P02,FEW_SHOT,1,RESPONSE,"RESPONSE(approve_loan, disburse_funds)",false
+P02,FEW_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(disburse_funds)",false
+P02,FEW_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(senior_review, disburse_funds, amount, 50000)",false
+P02,FEW_SHOT_QUOTED,1,INIT,"INIT(register_application)",true
+P02,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(check_credit, approve_loan)",false
+P02,FEW_SHOT_QUOTED,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(approve_loan, reject_loan)",true
+P02,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(approve_loan, disburse_funds)",false
+P02,FEW_SHOT_QUOTED,1,AT_MOST_ONE,"AT_MOST_ONE(disburse_funds)",true
+P02,FEW_SHOT_QUOTED,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(senior_review, disburse_funds, amount, 50000)",false
+P03,ZERO_SHOT,1,INIT,"INIT(file_claim)",true
+P03,ZERO_SHOT,1,RESPONSE,"RESPONSE(file_claim, inspect_damage)",false
+P03,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(inspect_damage, pay_compensation)",true
+P03,ZERO_SHOT,1,MAX_VALUE,"MAX_VALUE(pay_compensation, amount, 20000)",true
+P03,FEW_SHOT,1,INIT,"INIT(file_claim)",true
+P03,FEW_SHOT,1,RESPONSE,"RESPONSE(file_claim, inspect_damage)",true
+P03,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(inspect_damage, pay_compensation)",true
+P03,FEW_SHOT,1,MAX_VALUE,"MAX_VALUE(pay_compensation, amount, 20000)",true
+P03,FEW_SHOT_QUOTED,1,INIT,"INIT(file_claim)",true
+P03,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(file_claim, inspect_damage)",true
+P03,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(inspect_damage, pay_compensation)",true
+P03,FEW_SHOT_QUOTED,1,MAX_VALUE,"MAX_VALUE(pay_compensation, amount, 20000)",true
+P04,ZERO_SHOT,1,INIT,"INIT(publish_position)",true
+P04,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(screen_cv, interview)",false
+P04,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(reference_check, send_offer)",false
+P04,ZERO_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(hire, reject_candidate)",true
+P04,ZERO_SHOT,1,EXISTENCE,"EXISTENCE(record_outcome)",true
+P04,FEW_SHOT,1,INIT,"INIT(publish_position)",true
+P04,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(screen_cv, interview)",false
+P04,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(reference_check, send_offer)",true
+P04,FEW_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(hire, reject_candidate)",true
+P04,FEW_SHOT,1,EXISTENCE,"EXISTENCE(record_outcome)",true
+P04,FEW_SHOT_QUOTED,1,INIT,"INIT(publish_position)",true
+P04,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(screen_cv, interview)",false
+P04,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(reference_check, send_offer)",true
+P04,FEW_SHOT_QUOTED,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(hire, reject_candidate)",true
+P04,FEW_SHOT_QUOTED,1,EXISTENCE,"EXISTENCE(record_outcome)",true
+P05,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(verify_identity, admit_patient)",false
+P05,ZERO_SHOT,1,RESPONSE,"RESPONSE(admit_patient, assign_bed)",false
+P05,ZERO_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(discharge_patient)",true
+P05,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(sign_discharge_summary, discharge_patient)",true
+P05,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(verify_identity, admit_patient)",false
+P05,FEW_SHOT,1,RESPONSE,"RESPONSE(admit_patient, assign_bed)",false
+P05,FEW_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(discharge_patient)",true
+P05,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(sign_discharge_summary, discharge_patient)",false
+P05,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(verify_identity, admit_patient)",false
+P05,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(admit_patient, assign_bed)",false
+P05,FEW_SHOT_QUOTED,1,AT_MOST_ONE,"AT_MOST_ONE(discharge_patient)",true
+P05,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(sign_discharge_summary, discharge_patient)",false
+P06,ZERO_SHOT,1,INIT,"INIT(scan_invoice)",true
+P06,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(match_po, approve_invoice)",false
+P06,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(approve_invoice, release_payment)",true
+P06,ZERO_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(cfo_approval, release_payment, amount, 5000)",false
+P06,ZERO_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(reject_invoice, release_payment)",true
+P06,ZERO_SHOT,1,RESPONSE,"RESPONSE(release_payment, send_remittance)",false
+P06,FEW_SHOT,1,INIT,"INIT(scan_invoice)",true
+P06,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(match_po, approve_invoice)",true
+P06,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(approve_invoice, release_payment)",true
+P06,FEW_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(cfo_approval, release_payment, amount, 5000)",false
+P06,FEW_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(reject_invoice, release_payment)",false
+P06,FEW_SHOT,1,RESPONSE,"RESPONSE(release_payment, send_remittance)",true
+P06,FEW_SHOT_QUOTED,1,INIT,"INIT(scan_invoice)",true
+P06,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(match_po, approve_invoice)",false
+P06,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(approve_invoice, release_payment)",true
+P06,FEW_SHOT_QUOTED,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(cfo_approval, release_payment, amount, 5000)",false
+P06,FEW_SHOT_QUOTED,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(reject_invoice, release_payment)",false
+P06,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(release_payment, send_remittance)",true
+P07,ZERO_SHOT,1,INIT,"INIT(request_trip)",true
+P07,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(approve_trip, book_flight)",false
+P07,ZERO_SHOT,1,MAX_VALUE,"MAX_VALUE(book_hotel, price_per_night, 180)",true
+P07,ZERO_SHOT,1,EXISTENCE,"EXISTENCE(submit_travel_report)",true
+P07,FEW_SHOT,1,INIT,"INIT(request_trip)",true
+P07,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(approve_trip, book_flight)",true
+P07,FEW_SHOT,1,MAX_VALUE,"MAX_VALUE(book_hotel, price_per_night, 180)",true
+P07,FEW_SHOT,1,EXISTENCE,"EXISTENCE(submit_travel_report)",true
+P07,FEW_SHOT_QUOTED,1,INIT,"INIT(request_trip)",true
+P07,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(approve_trip, book_flight)",true
+P07,FEW_SHOT_QUOTED,1,MAX_VALUE,"MAX_VALUE(book_hotel, price_per_night, 180)",true
+P07,FEW_SHOT_QUOTED,1,EXISTENCE,"EXISTENCE(submit_travel_report)",false
+P08,ZERO_SHOT,1,INIT,"INIT(log_complaint)",true
+P08,ZERO_SHOT,1,RESPONSE,"RESPONSE(log_complaint, acknowledge_complaint)",true
+P08,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(supervisor_approval, issue_voucher)",false
+P08,ZERO_SHOT,1,MAX_VALUE,"MAX_VALUE(issue_voucher, value, 100)",true
+P08,ZERO_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(escalate_complaint)",true
+P08,FEW_SHOT,1,INIT,"INIT(log_complaint)",true
+P08,FEW_SHOT,1,RESPONSE,"RESPONSE(log_complaint, acknowledge_complaint)",true
+P08,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(supervisor_approval, issue_voucher)",true
+P08,FEW_SHOT,1,MAX_VALUE,"MAX_VALUE(issue_voucher, value, 100)",true
+P08,FEW_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(escalate_complaint)",true
+P08,FEW_SHOT_QUOTED,1,INIT,"INIT(log_complaint)",true
+P08,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(log_complaint, acknowledge_complaint)",true
+P08,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(supervisor_approval, issue_voucher)",true
+P08,FEW_SHOT_QUOTED,1,MAX_VALUE,"MAX_VALUE(issue_voucher, value, 100)",true
+P08,FEW_SHOT_QUOTED,1,AT_MOST_ONE,"AT_MOST_ONE(escalate_complaint)",true
+P09,ZERO_SHOT,1,INIT,"INIT(submit_application)",true
+P09,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(verify_documents, open_account)",true
+P09,ZERO_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(refuse_application, open_account)",true
+P09,ZERO_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(source_of_funds_check, initial_deposit, amount, 10000)",true
+P09,ZERO_SHOT,1,RESPONSE,"RESPONSE(open_account, send_welcome_pack)",false
+P09,FEW_SHOT,1,INIT,"INIT(submit_application)",true
+P09,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(verify_documents, open_account)",true
+P09,FEW_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(refuse_application, open_account)",false
+P09,FEW_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(source_of_funds_check, initial_deposit, amount, 10000)",true
+P09,FEW_SHOT,1,RESPONSE,"RESPONSE(open_account, send_welcome_pack)",false
+P09,FEW_SHOT_QUOTED,1,INIT,"INIT(submit_application)",true
+P09,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(verify_documents, open_account)",true
+P09,FEW_SHOT_QUOTED,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(refuse_application, open_account)",false
+P09,FEW_SHOT_QUOTED,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(source_of_funds_check, initial_deposit, amount, 10000)",false
+P09,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(open_account, send_welcome_pack)",true
+P10,ZERO_SHOT,1,INIT,"INIT(create_change_request)",true
+P10,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(run_tests, deploy_production)",true
+P10,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(cab_approval, deploy_production)",true
+P10,ZERO_SHOT,1,RESPONSE,"RESPONSE(deployment_failed, rollback)",true
+P10,ZERO_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(deploy_production)",true
+P10,FEW_SHOT,1,INIT,"INIT(create_change_request)",true
+P10,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(run_tests, deploy_production)",false
+P10,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(cab_approval, deploy_production)",true
+P10,FEW_SHOT,1,RESPONSE,"RESPONSE(deployment_failed, rollback)",true
+P10,FEW_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(deploy_production)",true
+P10,FEW_SHOT_QUOTED,1,INIT,"INIT(create_change_request)",true
+P10,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(run_tests, deploy_production)",true
+P10,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(cab_approval, deploy_production)",true
+P10,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(deployment_failed, rollback)",true
+P10,FEW_SHOT_QUOTED,1,AT_MOST_ONE,"AT_MOST_ONE(deploy_production)",true
+P11,ZERO_SHOT,1,INIT,"INIT(submit_leave_request)",true
+P11,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(team_lead_approval, start_leave)",true
+P11,ZERO_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(team_lead_approval, decline_request)",true
+P11,ZERO_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(hr_approval, start_leave, days, 15)",true
+P11,FEW_SHOT,1,INIT,"INIT(submit_leave_request)",true
+P11,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(team_lead_approval, start_leave)",true
+P11,FEW_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(team_lead_approval, decline_request)",true
+P11,FEW_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(hr_approval, start_leave, days, 15)",true
+P11,FEW_SHOT_QUOTED,1,INIT,"INIT(submit_leave_request)",true
+P11,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(team_lead_approval, start_leave)",true
+P11,FEW_SHOT_QUOTED,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(team_lead_approval, decline_request)",true
+P11,FEW_SHOT_QUOTED,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(hr_approval, start_leave, days, 15)",false
+P12,ZERO_SHOT,1,INIT,"INIT(collect_details)",true
+P12,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(validate_tax_number, activate_vendor)",false
+P12,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(verify_bank_account, activate_vendor)",false
+P12,ZERO_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(activate_vendor)",true
+P12,ZERO_SHOT,1,RESPONSE,"RESPONSE(activate_vendor, notify_purchasing)",true
+P12,FEW_SHOT,1,INIT,"INIT(collect_details)",true
+P12,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(validate_tax_number, activate_vendor)",true
+P12,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(verify_bank_account, activate_vendor)",true
+P12,FEW_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(activate_vendor)",true
+P12,FEW_SHOT,1,RESPONSE,"RESPONSE(activate_vendor, notify_purchasing)",false
+P12,FEW_SHOT_QUOTED,1,INIT,"INIT(collect_details)",true
+P12,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(validate_tax_number, activate_vendor)",true
+P12,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(verify_bank_account, activate_vendor)",true
+P12,FEW_SHOT_QUOTED,1,AT_MOST_ONE,"AT_MOST_ONE(activate_vendor)",true
+P12,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(activate_vendor, notify_purchasing)",true
+P13,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(check_prescription, dispense_medication)",true
+P13,ZERO_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(countersign, dispense_medication, quantity, 30)",true
+P13,ZERO_SHOT,1,MAX_VALUE,"MAX_VALUE(dispense_medication, quantity, 90)",true
+P13,ZERO_SHOT,1,RESPONSE,"RESPONSE(dispense_medication, record_in_register)",true
+P13,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(check_prescription, dispense_medication)",false
+P13,FEW_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(countersign, dispense_medication, quantity, 30)",false
+P13,FEW_SHOT,1,MAX_VALUE,"MAX_VALUE(dispense_medication, quantity, 90)",true
+P13,FEW_SHOT,1,RESPONSE,"RESPONSE(dispense_medication, record_in_register)",true
+P13,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(check_prescription, dispense_medication)",true
+P13,FEW_SHOT_QUOTED,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(countersign, dispense_medication, quantity, 30)",false
+P13,FEW_SHOT_QUOTED,1,MAX_VALUE,"MAX_VALUE(dispense_medication, quantity, 90)",true
+P13,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(dispense_medication, record_in_register)",true
+P14,ZERO_SHOT,1,INIT,"INIT(submit_application)",true
+P14,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(credit_check, sign_lease)",false
+P14,ZERO_SHOT,1,MAX_VALUE,"MAX_VALUE(pay_deposit, amount, 4500)",true
+P14,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(pay_deposit, hand_over_keys)",true
+P14,ZERO_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(withdraw_application, sign_lease)",true
+P14,FEW_SHOT,1,INIT,"INIT(submit_application)",true
+P14,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(credit_check, sign_lease)",true
+P14,FEW_SHOT,1,MAX_VALUE,"MAX_VALUE(pay_deposit, amount, 4500)",true
+P14,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(pay_deposit, hand_over_keys)",true
+P14,FEW_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(withdraw_application, sign_lease)",false
+P14,FEW_SHOT_QUOTED,1,INIT,"INIT(submit_application)",true
+P14,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(credit_check, sign_lease)",true
+P14,FEW_SHOT_QUOTED,1,MAX_VALUE,"MAX_VALUE(pay_deposit, amount, 4500)",true
+P14,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(pay_deposit, hand_over_keys)",true
+P14,FEW_SHOT_QUOTED,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(withdraw_application, sign_lease)",false
+P15,ZERO_SHOT,1,INIT,"INIT(submit_proposal)",true
+P15,ZERO_SHOT,1,RESPONSE,"RESPONSE(submit_proposal, eligibility_check)",true
+P15,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(external_review, award_funding)",false
+P15,ZERO_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(board_approval, award_funding, amount, 200000)",true
+P15,ZERO_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(award_funding)",true
+P15,FEW_SHOT,1,INIT,"INIT(submit_proposal)",true
+P15,FEW_SHOT,1,RESPONSE,"RESPONSE(submit_proposal, eligibility_check)",false
+P15,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(external_review, award_funding)",true
+P15,FEW_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(board_approval, award_funding, amount, 200000)",true
+P15,FEW_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(award_funding)",false
+P15,FEW_SHOT_QUOTED,1,INIT,"INIT(submit_proposal)",true
+P15,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(submit_proposal, eligibility_check)",false
+P15,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(external_review, award_funding)",true
+P15,FEW_SHOT_QUOTED,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(board_approval, award_funding, amount, 200000)",false
+P15,FEW_SHOT_QUOTED,1,AT_MOST_ONE,"AT_MOST_ONE(award_funding)",true
+P16,ZERO_SHOT,1,INIT,"INIT(issue_rma)",true
+P16,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(inspect_device, refund_customer)",false
+P16,ZERO_SHOT,1,MAX_VALUE,"MAX_VALUE(refund_customer, amount, 800)",true
+P16,ZERO_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(repair_device, refund_customer)",false
+P16,ZERO_SHOT,1,RESPONSE,"RESPONSE(repair_device, ship_back)",false
+P16,FEW_SHOT,1,INIT,"INIT(issue_rma)",true
+P16,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(inspect_device, refund_customer)",true
+P16,FEW_SHOT,1,MAX_VALUE,"MAX_VALUE(refund_customer, amount, 800)",true
+P16,FEW_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(repair_device, refund_customer)",false
+P16,FEW_SHOT,1,RESPONSE,"RESPONSE(repair_device, ship_back)",false
+P16,FEW_SHOT_QUOTED,1,INIT,"INIT(issue_rma)",true
+P16,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(inspect_device, refund_customer)",true
+P16,FEW_SHOT_QUOTED,1,MAX_VALUE,"MAX_VALUE(refund_customer, amount, 800)",true
+P16,FEW_SHOT_QUOTED,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(repair_device, refund_customer)",false
+P16,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(repair_device, ship_back)",false
+P17,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(format_check, assign_reviewers)",false
+P17,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(collect_reviews, accept_paper)",false
+P17,ZERO_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(accept_paper, reject_paper)",true
+P17,ZERO_SHOT,1,RESPONSE,"RESPONSE(accept_paper, author_registration)",true
+P17,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(format_check, assign_reviewers)",false
+P17,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(collect_reviews, accept_paper)",false
+P17,FEW_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(accept_paper, reject_paper)",true
+P17,FEW_SHOT,1,RESPONSE,"RESPONSE(accept_paper, author_registration)",true
+P17,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(format_check, assign_reviewers)",false
+P17,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(collect_reviews, accept_paper)",true
+P17,FEW_SHOT_QUOTED,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(accept_paper, reject_paper)",true
+P17,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(accept_paper, author_registration)",true
+P18,ZERO_SHOT,1,INIT,"INIT(submit_plans)",true
+P18,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(zoning_check, issue_permit)",false
+P18,ZERO_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(environmental_assessment, issue_permit, estimated_cost, 1000000)",true
+P18,ZERO_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(issue_permit)",true
+P18,ZERO_SHOT,1,RESPONSE,"RESPONSE(issue_permit, publish_in_gazette)",true
+P18,FEW_SHOT,1,INIT,"INIT(submit_plans)",true
+P18,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(zoning_check, issue_permit)",true
+P18,FEW_SHOT,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(environmental_assessment, issue_permit, estimated_cost, 1000000)",false
+P18,FEW_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(issue_permit)",true
+P18,FEW_SHOT,1,RESPONSE,"RESPONSE(issue_permit, publish_in_gazette)",true
+P18,FEW_SHOT_QUOTED,1,INIT,"INIT(submit_plans)",true
+P18,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(zoning_check, issue_permit)",true
+P18,FEW_SHOT_QUOTED,1,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(environmental_assessment, issue_permit, estimated_cost, 1000000)",false
+P18,FEW_SHOT_QUOTED,1,AT_MOST_ONE,"AT_MOST_ONE(issue_permit)",true
+P18,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(issue_permit, publish_in_gazette)",true
+P19,ZERO_SHOT,1,INIT,"INIT(report_transaction)",true
+P19,ZERO_SHOT,1,EXISTENCE,"EXISTENCE(contact_merchant)",true
+P19,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(contact_merchant, file_chargeback)",true
+P19,ZERO_SHOT,1,MAX_VALUE,"MAX_VALUE(provisional_credit, amount, 2500)",true
+P19,ZERO_SHOT,1,RESPONSE,"RESPONSE(dispute_lost, reverse_credit)",false
+P19,ZERO_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(dispute_won, dispute_lost)",true
+P19,FEW_SHOT,1,INIT,"INIT(report_transaction)",true
+P19,FEW_SHOT,1,EXISTENCE,"EXISTENCE(contact_merchant)",false
+P19,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(contact_merchant, file_chargeback)",false
+P19,FEW_SHOT,1,MAX_VALUE,"MAX_VALUE(provisional_credit, amount, 2500)",true
+P19,FEW_SHOT,1,RESPONSE,"RESPONSE(dispute_lost, reverse_credit)",false
+P19,FEW_SHOT,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(dispute_won, dispute_lost)",true
+P19,FEW_SHOT_QUOTED,1,INIT,"INIT(report_transaction)",true
+P19,FEW_SHOT_QUOTED,1,EXISTENCE,"EXISTENCE(contact_merchant)",false
+P19,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(contact_merchant, file_chargeback)",false
+P19,FEW_SHOT_QUOTED,1,MAX_VALUE,"MAX_VALUE(provisional_credit, amount, 2500)",true
+P19,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(dispute_lost, reverse_credit)",false
+P19,FEW_SHOT_QUOTED,1,NOT_COEXISTENCE,"NOT_COEXISTENCE(dispute_won, dispute_lost)",true
+P20,ZERO_SHOT,1,INIT,"INIT(submit_form)",true
+P20,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(verify_documents, invite_interview)",true
+P20,ZERO_SHOT,1,PRECEDENCE,"PRECEDENCE(conduct_interview, make_offer)",true
+P20,ZERO_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(make_offer)",true
+P20,ZERO_SHOT,1,RESPONSE,"RESPONSE(make_offer, send_enrolment_instructions)",true
+P20,ZERO_SHOT,1,MAX_VALUE,"MAX_VALUE(award_scholarship, amount, 12000)",true
+P20,FEW_SHOT,1,INIT,"INIT(submit_form)",true
+P20,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(verify_documents, invite_interview)",true
+P20,FEW_SHOT,1,PRECEDENCE,"PRECEDENCE(conduct_interview, make_offer)",true
+P20,FEW_SHOT,1,AT_MOST_ONE,"AT_MOST_ONE(make_offer)",true
+P20,FEW_SHOT,1,RESPONSE,"RESPONSE(make_offer, send_enrolment_instructions)",true
+P20,FEW_SHOT,1,MAX_VALUE,"MAX_VALUE(award_scholarship, amount, 12000)",true
+P20,FEW_SHOT_QUOTED,1,INIT,"INIT(submit_form)",true
+P20,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(verify_documents, invite_interview)",true
+P20,FEW_SHOT_QUOTED,1,PRECEDENCE,"PRECEDENCE(conduct_interview, make_offer)",true
+P20,FEW_SHOT_QUOTED,1,AT_MOST_ONE,"AT_MOST_ONE(make_offer)",false
+P20,FEW_SHOT_QUOTED,1,RESPONSE,"RESPONSE(make_offer, send_enrolment_instructions)",false
+P20,FEW_SHOT_QUOTED,1,MAX_VALUE,"MAX_VALUE(award_scholarship, amount, 12000)",true
+P01,ZERO_SHOT,2,INIT,"INIT(create_requisition)",true
+P01,ZERO_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(director_signoff, place_order, amount, 10000)",false
+P01,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(record_goods_receipt, pay_invoice)",false
+P01,ZERO_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(pay_invoice)",false
+P01,FEW_SHOT,2,INIT,"INIT(create_requisition)",true
+P01,FEW_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(director_signoff, place_order, amount, 10000)",false
+P01,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(record_goods_receipt, pay_invoice)",true
+P01,FEW_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(pay_invoice)",true
+P01,FEW_SHOT_QUOTED,2,INIT,"INIT(create_requisition)",true
+P01,FEW_SHOT_QUOTED,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(director_signoff, place_order, amount, 10000)",false
+P01,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(record_goods_receipt, pay_invoice)",true
+P01,FEW_SHOT_QUOTED,2,AT_MOST_ONE,"AT_MOST_ONE(pay_invoice)",true
+P02,ZERO_SHOT,2,INIT,"INIT(register_application)",true
+P02,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(check_credit, approve_loan)",false
+P02,ZERO_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(approve_loan, reject_loan)",true
+P02,ZERO_SHOT,2,RESPONSE,"RESPONSE(approve_loan, disburse_funds)",false
+P02,ZERO_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(disburse_funds)",false
+P02,ZERO_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(senior_review, disburse_funds, amount, 50000)",false
+P02,FEW_SHOT,2,INIT,"INIT(register_application)",true
+P02,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(check_credit, approve_loan)",false
+P02,FEW_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(approve_loan, reject_loan)",true
+P02,FEW_SHOT,2,RESPONSE,"RESPONSE(approve_loan, disburse_funds)",true
+P02,FEW_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(disburse_funds)",false
+P02,FEW_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(senior_review, disburse_funds, amount, 50000)",false
+P02,FEW_SHOT_QUOTED,2,INIT,"INIT(register_application)",true
+P02,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(check_credit, approve_loan)",false
+P02,FEW_SHOT_QUOTED,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(approve_loan, reject_loan)",true
+P02,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(approve_loan, disburse_funds)",false
+P02,FEW_SHOT_QUOTED,2,AT_MOST_ONE,"AT_MOST_ONE(disburse_funds)",false
+P02,FEW_SHOT_QUOTED,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(senior_review, disburse_funds, amount, 50000)",false
+P03,ZERO_SHOT,2,INIT,"INIT(file_claim)",true
+P03,ZERO_SHOT,2,RESPONSE,"RESPONSE(file_claim, inspect_damage)",true
+P03,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(inspect_damage, pay_compensation)",true
+P03,ZERO_SHOT,2,MAX_VALUE,"MAX_VALUE(pay_compensation, amount, 20000)",true
+P03,FEW_SHOT,2,INIT,"INIT(file_claim)",true
+P03,FEW_SHOT,2,RESPONSE,"RESPONSE(file_claim, inspect_damage)",true
+P03,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(inspect_damage, pay_compensation)",true
+P03,FEW_SHOT,2,MAX_VALUE,"MAX_VALUE(pay_compensation, amount, 20000)",true
+P03,FEW_SHOT_QUOTED,2,INIT,"INIT(file_claim)",true
+P03,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(file_claim, inspect_damage)",true
+P03,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(inspect_damage, pay_compensation)",true
+P03,FEW_SHOT_QUOTED,2,MAX_VALUE,"MAX_VALUE(pay_compensation, amount, 20000)",true
+P04,ZERO_SHOT,2,INIT,"INIT(publish_position)",true
+P04,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(screen_cv, interview)",false
+P04,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(reference_check, send_offer)",true
+P04,ZERO_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(hire, reject_candidate)",true
+P04,ZERO_SHOT,2,EXISTENCE,"EXISTENCE(record_outcome)",true
+P04,FEW_SHOT,2,INIT,"INIT(publish_position)",true
+P04,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(screen_cv, interview)",false
+P04,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(reference_check, send_offer)",true
+P04,FEW_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(hire, reject_candidate)",true
+P04,FEW_SHOT,2,EXISTENCE,"EXISTENCE(record_outcome)",true
+P04,FEW_SHOT_QUOTED,2,INIT,"INIT(publish_position)",true
+P04,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(screen_cv, interview)",false
+P04,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(reference_check, send_offer)",true
+P04,FEW_SHOT_QUOTED,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(hire, reject_candidate)",true
+P04,FEW_SHOT_QUOTED,2,EXISTENCE,"EXISTENCE(record_outcome)",true
+P05,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(verify_identity, admit_patient)",true
+P05,ZERO_SHOT,2,RESPONSE,"RESPONSE(admit_patient, assign_bed)",true
+P05,ZERO_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(discharge_patient)",true
+P05,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(sign_discharge_summary, discharge_patient)",false
+P05,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(verify_identity, admit_patient)",false
+P05,FEW_SHOT,2,RESPONSE,"RESPONSE(admit_patient, assign_bed)",false
+P05,FEW_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(discharge_patient)",true
+P05,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(sign_discharge_summary, discharge_patient)",false
+P05,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(verify_identity, admit_patient)",false
+P05,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(admit_patient, assign_bed)",true
+P05,FEW_SHOT_QUOTED,2,AT_MOST_ONE,"AT_MOST_ONE(discharge_patient)",true
+P05,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(sign_discharge_summary, discharge_patient)",false
+P06,ZERO_SHOT,2,INIT,"INIT(scan_invoice)",true
+P06,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(match_po, approve_invoice)",false
+P06,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(approve_invoice, release_payment)",false
+P06,ZERO_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(cfo_approval, release_payment, amount, 5000)",false
+P06,ZERO_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(reject_invoice, release_payment)",true
+P06,ZERO_SHOT,2,RESPONSE,"RESPONSE(release_payment, send_remittance)",false
+P06,FEW_SHOT,2,INIT,"INIT(scan_invoice)",true
+P06,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(match_po, approve_invoice)",true
+P06,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(approve_invoice, release_payment)",true
+P06,FEW_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(cfo_approval, release_payment, amount, 5000)",false
+P06,FEW_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(reject_invoice, release_payment)",false
+P06,FEW_SHOT,2,RESPONSE,"RESPONSE(release_payment, send_remittance)",false
+P06,FEW_SHOT_QUOTED,2,INIT,"INIT(scan_invoice)",true
+P06,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(match_po, approve_invoice)",true
+P06,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(approve_invoice, release_payment)",true
+P06,FEW_SHOT_QUOTED,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(cfo_approval, release_payment, amount, 5000)",false
+P06,FEW_SHOT_QUOTED,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(reject_invoice, release_payment)",false
+P06,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(release_payment, send_remittance)",true
+P07,ZERO_SHOT,2,INIT,"INIT(request_trip)",true
+P07,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(approve_trip, book_flight)",false
+P07,ZERO_SHOT,2,MAX_VALUE,"MAX_VALUE(book_hotel, price_per_night, 180)",true
+P07,ZERO_SHOT,2,EXISTENCE,"EXISTENCE(submit_travel_report)",true
+P07,FEW_SHOT,2,INIT,"INIT(request_trip)",true
+P07,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(approve_trip, book_flight)",true
+P07,FEW_SHOT,2,MAX_VALUE,"MAX_VALUE(book_hotel, price_per_night, 180)",true
+P07,FEW_SHOT,2,EXISTENCE,"EXISTENCE(submit_travel_report)",true
+P07,FEW_SHOT_QUOTED,2,INIT,"INIT(request_trip)",true
+P07,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(approve_trip, book_flight)",true
+P07,FEW_SHOT_QUOTED,2,MAX_VALUE,"MAX_VALUE(book_hotel, price_per_night, 180)",true
+P07,FEW_SHOT_QUOTED,2,EXISTENCE,"EXISTENCE(submit_travel_report)",false
+P08,ZERO_SHOT,2,INIT,"INIT(log_complaint)",true
+P08,ZERO_SHOT,2,RESPONSE,"RESPONSE(log_complaint, acknowledge_complaint)",true
+P08,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(supervisor_approval, issue_voucher)",false
+P08,ZERO_SHOT,2,MAX_VALUE,"MAX_VALUE(issue_voucher, value, 100)",true
+P08,ZERO_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(escalate_complaint)",true
+P08,FEW_SHOT,2,INIT,"INIT(log_complaint)",true
+P08,FEW_SHOT,2,RESPONSE,"RESPONSE(log_complaint, acknowledge_complaint)",true
+P08,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(supervisor_approval, issue_voucher)",true
+P08,FEW_SHOT,2,MAX_VALUE,"MAX_VALUE(issue_voucher, value, 100)",true
+P08,FEW_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(escalate_complaint)",true
+P08,FEW_SHOT_QUOTED,2,INIT,"INIT(log_complaint)",true
+P08,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(log_complaint, acknowledge_complaint)",true
+P08,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(supervisor_approval, issue_voucher)",true
+P08,FEW_SHOT_QUOTED,2,MAX_VALUE,"MAX_VALUE(issue_voucher, value, 100)",true
+P08,FEW_SHOT_QUOTED,2,AT_MOST_ONE,"AT_MOST_ONE(escalate_complaint)",true
+P09,ZERO_SHOT,2,INIT,"INIT(submit_application)",true
+P09,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(verify_documents, open_account)",true
+P09,ZERO_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(refuse_application, open_account)",false
+P09,ZERO_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(source_of_funds_check, initial_deposit, amount, 10000)",true
+P09,ZERO_SHOT,2,RESPONSE,"RESPONSE(open_account, send_welcome_pack)",false
+P09,FEW_SHOT,2,INIT,"INIT(submit_application)",true
+P09,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(verify_documents, open_account)",true
+P09,FEW_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(refuse_application, open_account)",true
+P09,FEW_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(source_of_funds_check, initial_deposit, amount, 10000)",false
+P09,FEW_SHOT,2,RESPONSE,"RESPONSE(open_account, send_welcome_pack)",true
+P09,FEW_SHOT_QUOTED,2,INIT,"INIT(submit_application)",true
+P09,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(verify_documents, open_account)",true
+P09,FEW_SHOT_QUOTED,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(refuse_application, open_account)",false
+P09,FEW_SHOT_QUOTED,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(source_of_funds_check, initial_deposit, amount, 10000)",false
+P09,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(open_account, send_welcome_pack)",false
+P10,ZERO_SHOT,2,INIT,"INIT(create_change_request)",true
+P10,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(run_tests, deploy_production)",true
+P10,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(cab_approval, deploy_production)",true
+P10,ZERO_SHOT,2,RESPONSE,"RESPONSE(deployment_failed, rollback)",true
+P10,ZERO_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(deploy_production)",true
+P10,FEW_SHOT,2,INIT,"INIT(create_change_request)",true
+P10,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(run_tests, deploy_production)",true
+P10,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(cab_approval, deploy_production)",true
+P10,FEW_SHOT,2,RESPONSE,"RESPONSE(deployment_failed, rollback)",true
+P10,FEW_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(deploy_production)",true
+P10,FEW_SHOT_QUOTED,2,INIT,"INIT(create_change_request)",true
+P10,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(run_tests, deploy_production)",true
+P10,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(cab_approval, deploy_production)",true
+P10,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(deployment_failed, rollback)",true
+P10,FEW_SHOT_QUOTED,2,AT_MOST_ONE,"AT_MOST_ONE(deploy_production)",true
+P11,ZERO_SHOT,2,INIT,"INIT(submit_leave_request)",true
+P11,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(team_lead_approval, start_leave)",true
+P11,ZERO_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(team_lead_approval, decline_request)",true
+P11,ZERO_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(hr_approval, start_leave, days, 15)",false
+P11,FEW_SHOT,2,INIT,"INIT(submit_leave_request)",true
+P11,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(team_lead_approval, start_leave)",true
+P11,FEW_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(team_lead_approval, decline_request)",true
+P11,FEW_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(hr_approval, start_leave, days, 15)",true
+P11,FEW_SHOT_QUOTED,2,INIT,"INIT(submit_leave_request)",true
+P11,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(team_lead_approval, start_leave)",true
+P11,FEW_SHOT_QUOTED,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(team_lead_approval, decline_request)",true
+P11,FEW_SHOT_QUOTED,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(hr_approval, start_leave, days, 15)",false
+P12,ZERO_SHOT,2,INIT,"INIT(collect_details)",true
+P12,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(validate_tax_number, activate_vendor)",false
+P12,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(verify_bank_account, activate_vendor)",false
+P12,ZERO_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(activate_vendor)",true
+P12,ZERO_SHOT,2,RESPONSE,"RESPONSE(activate_vendor, notify_purchasing)",false
+P12,FEW_SHOT,2,INIT,"INIT(collect_details)",true
+P12,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(validate_tax_number, activate_vendor)",false
+P12,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(verify_bank_account, activate_vendor)",false
+P12,FEW_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(activate_vendor)",true
+P12,FEW_SHOT,2,RESPONSE,"RESPONSE(activate_vendor, notify_purchasing)",false
+P12,FEW_SHOT_QUOTED,2,INIT,"INIT(collect_details)",true
+P12,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(validate_tax_number, activate_vendor)",true
+P12,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(verify_bank_account, activate_vendor)",true
+P12,FEW_SHOT_QUOTED,2,AT_MOST_ONE,"AT_MOST_ONE(activate_vendor)",true
+P12,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(activate_vendor, notify_purchasing)",true
+P13,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(check_prescription, dispense_medication)",true
+P13,ZERO_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(countersign, dispense_medication, quantity, 30)",true
+P13,ZERO_SHOT,2,MAX_VALUE,"MAX_VALUE(dispense_medication, quantity, 90)",true
+P13,ZERO_SHOT,2,RESPONSE,"RESPONSE(dispense_medication, record_in_register)",true
+P13,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(check_prescription, dispense_medication)",false
+P13,FEW_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(countersign, dispense_medication, quantity, 30)",false
+P13,FEW_SHOT,2,MAX_VALUE,"MAX_VALUE(dispense_medication, quantity, 90)",true
+P13,FEW_SHOT,2,RESPONSE,"RESPONSE(dispense_medication, record_in_register)",true
+P13,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(check_prescription, dispense_medication)",true
+P13,FEW_SHOT_QUOTED,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(countersign, dispense_medication, quantity, 30)",false
+P13,FEW_SHOT_QUOTED,2,MAX_VALUE,"MAX_VALUE(dispense_medication, quantity, 90)",true
+P13,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(dispense_medication, record_in_register)",true
+P14,ZERO_SHOT,2,INIT,"INIT(submit_application)",true
+P14,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(credit_check, sign_lease)",false
+P14,ZERO_SHOT,2,MAX_VALUE,"MAX_VALUE(pay_deposit, amount, 4500)",true
+P14,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(pay_deposit, hand_over_keys)",true
+P14,ZERO_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(withdraw_application, sign_lease)",true
+P14,FEW_SHOT,2,INIT,"INIT(submit_application)",true
+P14,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(credit_check, sign_lease)",true
+P14,FEW_SHOT,2,MAX_VALUE,"MAX_VALUE(pay_deposit, amount, 4500)",true
+P14,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(pay_deposit, hand_over_keys)",true
+P14,FEW_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(withdraw_application, sign_lease)",false
+P14,FEW_SHOT_QUOTED,2,INIT,"INIT(submit_application)",true
+P14,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(credit_check, sign_lease)",true
+P14,FEW_SHOT_QUOTED,2,MAX_VALUE,"MAX_VALUE(pay_deposit, amount, 4500)",true
+P14,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(pay_deposit, hand_over_keys)",true
+P14,FEW_SHOT_QUOTED,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(withdraw_application, sign_lease)",false
+P15,ZERO_SHOT,2,INIT,"INIT(submit_proposal)",true
+P15,ZERO_SHOT,2,RESPONSE,"RESPONSE(submit_proposal, eligibility_check)",false
+P15,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(external_review, award_funding)",false
+P15,ZERO_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(board_approval, award_funding, amount, 200000)",true
+P15,ZERO_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(award_funding)",true
+P15,FEW_SHOT,2,INIT,"INIT(submit_proposal)",true
+P15,FEW_SHOT,2,RESPONSE,"RESPONSE(submit_proposal, eligibility_check)",false
+P15,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(external_review, award_funding)",true
+P15,FEW_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(board_approval, award_funding, amount, 200000)",true
+P15,FEW_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(award_funding)",true
+P15,FEW_SHOT_QUOTED,2,INIT,"INIT(submit_proposal)",true
+P15,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(submit_proposal, eligibility_check)",false
+P15,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(external_review, award_funding)",true
+P15,FEW_SHOT_QUOTED,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(board_approval, award_funding, amount, 200000)",false
+P15,FEW_SHOT_QUOTED,2,AT_MOST_ONE,"AT_MOST_ONE(award_funding)",true
+P16,ZERO_SHOT,2,INIT,"INIT(issue_rma)",true
+P16,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(inspect_device, refund_customer)",false
+P16,ZERO_SHOT,2,MAX_VALUE,"MAX_VALUE(refund_customer, amount, 800)",true
+P16,ZERO_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(repair_device, refund_customer)",false
+P16,ZERO_SHOT,2,RESPONSE,"RESPONSE(repair_device, ship_back)",false
+P16,FEW_SHOT,2,INIT,"INIT(issue_rma)",true
+P16,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(inspect_device, refund_customer)",false
+P16,FEW_SHOT,2,MAX_VALUE,"MAX_VALUE(refund_customer, amount, 800)",true
+P16,FEW_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(repair_device, refund_customer)",false
+P16,FEW_SHOT,2,RESPONSE,"RESPONSE(repair_device, ship_back)",false
+P16,FEW_SHOT_QUOTED,2,INIT,"INIT(issue_rma)",true
+P16,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(inspect_device, refund_customer)",true
+P16,FEW_SHOT_QUOTED,2,MAX_VALUE,"MAX_VALUE(refund_customer, amount, 800)",true
+P16,FEW_SHOT_QUOTED,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(repair_device, refund_customer)",false
+P16,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(repair_device, ship_back)",false
+P17,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(format_check, assign_reviewers)",false
+P17,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(collect_reviews, accept_paper)",false
+P17,ZERO_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(accept_paper, reject_paper)",true
+P17,ZERO_SHOT,2,RESPONSE,"RESPONSE(accept_paper, author_registration)",true
+P17,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(format_check, assign_reviewers)",false
+P17,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(collect_reviews, accept_paper)",false
+P17,FEW_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(accept_paper, reject_paper)",true
+P17,FEW_SHOT,2,RESPONSE,"RESPONSE(accept_paper, author_registration)",true
+P17,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(format_check, assign_reviewers)",false
+P17,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(collect_reviews, accept_paper)",true
+P17,FEW_SHOT_QUOTED,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(accept_paper, reject_paper)",true
+P17,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(accept_paper, author_registration)",true
+P18,ZERO_SHOT,2,INIT,"INIT(submit_plans)",true
+P18,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(zoning_check, issue_permit)",false
+P18,ZERO_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(environmental_assessment, issue_permit, estimated_cost, 1000000)",false
+P18,ZERO_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(issue_permit)",true
+P18,ZERO_SHOT,2,RESPONSE,"RESPONSE(issue_permit, publish_in_gazette)",true
+P18,FEW_SHOT,2,INIT,"INIT(submit_plans)",true
+P18,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(zoning_check, issue_permit)",true
+P18,FEW_SHOT,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(environmental_assessment, issue_permit, estimated_cost, 1000000)",true
+P18,FEW_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(issue_permit)",true
+P18,FEW_SHOT,2,RESPONSE,"RESPONSE(issue_permit, publish_in_gazette)",true
+P18,FEW_SHOT_QUOTED,2,INIT,"INIT(submit_plans)",true
+P18,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(zoning_check, issue_permit)",true
+P18,FEW_SHOT_QUOTED,2,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(environmental_assessment, issue_permit, estimated_cost, 1000000)",false
+P18,FEW_SHOT_QUOTED,2,AT_MOST_ONE,"AT_MOST_ONE(issue_permit)",true
+P18,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(issue_permit, publish_in_gazette)",true
+P19,ZERO_SHOT,2,INIT,"INIT(report_transaction)",true
+P19,ZERO_SHOT,2,EXISTENCE,"EXISTENCE(contact_merchant)",true
+P19,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(contact_merchant, file_chargeback)",false
+P19,ZERO_SHOT,2,MAX_VALUE,"MAX_VALUE(provisional_credit, amount, 2500)",true
+P19,ZERO_SHOT,2,RESPONSE,"RESPONSE(dispute_lost, reverse_credit)",false
+P19,ZERO_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(dispute_won, dispute_lost)",true
+P19,FEW_SHOT,2,INIT,"INIT(report_transaction)",true
+P19,FEW_SHOT,2,EXISTENCE,"EXISTENCE(contact_merchant)",false
+P19,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(contact_merchant, file_chargeback)",true
+P19,FEW_SHOT,2,MAX_VALUE,"MAX_VALUE(provisional_credit, amount, 2500)",true
+P19,FEW_SHOT,2,RESPONSE,"RESPONSE(dispute_lost, reverse_credit)",true
+P19,FEW_SHOT,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(dispute_won, dispute_lost)",true
+P19,FEW_SHOT_QUOTED,2,INIT,"INIT(report_transaction)",true
+P19,FEW_SHOT_QUOTED,2,EXISTENCE,"EXISTENCE(contact_merchant)",false
+P19,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(contact_merchant, file_chargeback)",false
+P19,FEW_SHOT_QUOTED,2,MAX_VALUE,"MAX_VALUE(provisional_credit, amount, 2500)",true
+P19,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(dispute_lost, reverse_credit)",false
+P19,FEW_SHOT_QUOTED,2,NOT_COEXISTENCE,"NOT_COEXISTENCE(dispute_won, dispute_lost)",true
+P20,ZERO_SHOT,2,INIT,"INIT(submit_form)",true
+P20,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(verify_documents, invite_interview)",false
+P20,ZERO_SHOT,2,PRECEDENCE,"PRECEDENCE(conduct_interview, make_offer)",true
+P20,ZERO_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(make_offer)",true
+P20,ZERO_SHOT,2,RESPONSE,"RESPONSE(make_offer, send_enrolment_instructions)",true
+P20,ZERO_SHOT,2,MAX_VALUE,"MAX_VALUE(award_scholarship, amount, 12000)",true
+P20,FEW_SHOT,2,INIT,"INIT(submit_form)",true
+P20,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(verify_documents, invite_interview)",true
+P20,FEW_SHOT,2,PRECEDENCE,"PRECEDENCE(conduct_interview, make_offer)",true
+P20,FEW_SHOT,2,AT_MOST_ONE,"AT_MOST_ONE(make_offer)",true
+P20,FEW_SHOT,2,RESPONSE,"RESPONSE(make_offer, send_enrolment_instructions)",true
+P20,FEW_SHOT,2,MAX_VALUE,"MAX_VALUE(award_scholarship, amount, 12000)",true
+P20,FEW_SHOT_QUOTED,2,INIT,"INIT(submit_form)",true
+P20,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(verify_documents, invite_interview)",true
+P20,FEW_SHOT_QUOTED,2,PRECEDENCE,"PRECEDENCE(conduct_interview, make_offer)",true
+P20,FEW_SHOT_QUOTED,2,AT_MOST_ONE,"AT_MOST_ONE(make_offer)",true
+P20,FEW_SHOT_QUOTED,2,RESPONSE,"RESPONSE(make_offer, send_enrolment_instructions)",true
+P20,FEW_SHOT_QUOTED,2,MAX_VALUE,"MAX_VALUE(award_scholarship, amount, 12000)",true
+P01,ZERO_SHOT,3,INIT,"INIT(create_requisition)",true
+P01,ZERO_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(director_signoff, place_order, amount, 10000)",false
+P01,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(record_goods_receipt, pay_invoice)",false
+P01,ZERO_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(pay_invoice)",true
+P01,FEW_SHOT,3,INIT,"INIT(create_requisition)",true
+P01,FEW_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(director_signoff, place_order, amount, 10000)",false
+P01,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(record_goods_receipt, pay_invoice)",true
+P01,FEW_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(pay_invoice)",true
+P01,FEW_SHOT_QUOTED,3,INIT,"INIT(create_requisition)",true
+P01,FEW_SHOT_QUOTED,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(director_signoff, place_order, amount, 10000)",false
+P01,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(record_goods_receipt, pay_invoice)",false
+P01,FEW_SHOT_QUOTED,3,AT_MOST_ONE,"AT_MOST_ONE(pay_invoice)",true
+P02,ZERO_SHOT,3,INIT,"INIT(register_application)",true
+P02,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(check_credit, approve_loan)",false
+P02,ZERO_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(approve_loan, reject_loan)",true
+P02,ZERO_SHOT,3,RESPONSE,"RESPONSE(approve_loan, disburse_funds)",false
+P02,ZERO_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(disburse_funds)",true
+P02,ZERO_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(senior_review, disburse_funds, amount, 50000)",false
+P02,FEW_SHOT,3,INIT,"INIT(register_application)",true
+P02,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(check_credit, approve_loan)",false
+P02,FEW_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(approve_loan, reject_loan)",true
+P02,FEW_SHOT,3,RESPONSE,"RESPONSE(approve_loan, disburse_funds)",false
+P02,FEW_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(disburse_funds)",false
+P02,FEW_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(senior_review, disburse_funds, amount, 50000)",false
+P02,FEW_SHOT_QUOTED,3,INIT,"INIT(register_application)",true
+P02,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(check_credit, approve_loan)",false
+P02,FEW_SHOT_QUOTED,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(approve_loan, reject_loan)",true
+P02,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(approve_loan, disburse_funds)",false
+P02,FEW_SHOT_QUOTED,3,AT_MOST_ONE,"AT_MOST_ONE(disburse_funds)",true
+P02,FEW_SHOT_QUOTED,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(senior_review, disburse_funds, amount, 50000)",false
+P03,ZERO_SHOT,3,INIT,"INIT(file_claim)",true
+P03,ZERO_SHOT,3,RESPONSE,"RESPONSE(file_claim, inspect_damage)",true
+P03,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(inspect_damage, pay_compensation)",true
+P03,ZERO_SHOT,3,MAX_VALUE,"MAX_VALUE(pay_compensation, amount, 20000)",true
+P03,FEW_SHOT,3,INIT,"INIT(file_claim)",true
+P03,FEW_SHOT,3,RESPONSE,"RESPONSE(file_claim, inspect_damage)",true
+P03,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(inspect_damage, pay_compensation)",true
+P03,FEW_SHOT,3,MAX_VALUE,"MAX_VALUE(pay_compensation, amount, 20000)",true
+P03,FEW_SHOT_QUOTED,3,INIT,"INIT(file_claim)",true
+P03,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(file_claim, inspect_damage)",true
+P03,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(inspect_damage, pay_compensation)",true
+P03,FEW_SHOT_QUOTED,3,MAX_VALUE,"MAX_VALUE(pay_compensation, amount, 20000)",true
+P04,ZERO_SHOT,3,INIT,"INIT(publish_position)",true
+P04,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(screen_cv, interview)",false
+P04,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(reference_check, send_offer)",true
+P04,ZERO_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(hire, reject_candidate)",true
+P04,ZERO_SHOT,3,EXISTENCE,"EXISTENCE(record_outcome)",true
+P04,FEW_SHOT,3,INIT,"INIT(publish_position)",true
+P04,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(screen_cv, interview)",false
+P04,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(reference_check, send_offer)",true
+P04,FEW_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(hire, reject_candidate)",true
+P04,FEW_SHOT,3,EXISTENCE,"EXISTENCE(record_outcome)",true
+P04,FEW_SHOT_QUOTED,3,INIT,"INIT(publish_position)",true
+P04,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(screen_cv, interview)",false
+P04,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(reference_check, send_offer)",true
+P04,FEW_SHOT_QUOTED,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(hire, reject_candidate)",true
+P04,FEW_SHOT_QUOTED,3,EXISTENCE,"EXISTENCE(record_outcome)",true
+P05,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(verify_identity, admit_patient)",false
+P05,ZERO_SHOT,3,RESPONSE,"RESPONSE(admit_patient, assign_bed)",true
+P05,ZERO_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(discharge_patient)",true
+P05,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(sign_discharge_summary, discharge_patient)",false
+P05,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(verify_identity, admit_patient)",false
+P05,FEW_SHOT,3,RESPONSE,"RESPONSE(admit_patient, assign_bed)",false
+P05,FEW_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(discharge_patient)",true
+P05,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(sign_discharge_summary, discharge_patient)",false
+P05,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(verify_identity, admit_patient)",false
+P05,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(admit_patient, assign_bed)",true
+P05,FEW_SHOT_QUOTED,3,AT_MOST_ONE,"AT_MOST_ONE(discharge_patient)",true
+P05,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(sign_discharge_summary, discharge_patient)",false
+P06,ZERO_SHOT,3,INIT,"INIT(scan_invoice)",true
+P06,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(match_po, approve_invoice)",true
+P06,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(approve_invoice, release_payment)",true
+P06,ZERO_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(cfo_approval, release_payment, amount, 5000)",false
+P06,ZERO_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(reject_invoice, release_payment)",true
+P06,ZERO_SHOT,3,RESPONSE,"RESPONSE(release_payment, send_remittance)",true
+P06,FEW_SHOT,3,INIT,"INIT(scan_invoice)",true
+P06,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(match_po, approve_invoice)",true
+P06,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(approve_invoice, release_payment)",true
+P06,FEW_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(cfo_approval, release_payment, amount, 5000)",false
+P06,FEW_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(reject_invoice, release_payment)",false
+P06,FEW_SHOT,3,RESPONSE,"RESPONSE(release_payment, send_remittance)",true
+P06,FEW_SHOT_QUOTED,3,INIT,"INIT(scan_invoice)",true
+P06,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(match_po, approve_invoice)",true
+P06,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(approve_invoice, release_payment)",true
+P06,FEW_SHOT_QUOTED,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(cfo_approval, release_payment, amount, 5000)",false
+P06,FEW_SHOT_QUOTED,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(reject_invoice, release_payment)",false
+P06,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(release_payment, send_remittance)",true
+P07,ZERO_SHOT,3,INIT,"INIT(request_trip)",true
+P07,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(approve_trip, book_flight)",false
+P07,ZERO_SHOT,3,MAX_VALUE,"MAX_VALUE(book_hotel, price_per_night, 180)",true
+P07,ZERO_SHOT,3,EXISTENCE,"EXISTENCE(submit_travel_report)",false
+P07,FEW_SHOT,3,INIT,"INIT(request_trip)",true
+P07,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(approve_trip, book_flight)",true
+P07,FEW_SHOT,3,MAX_VALUE,"MAX_VALUE(book_hotel, price_per_night, 180)",true
+P07,FEW_SHOT,3,EXISTENCE,"EXISTENCE(submit_travel_report)",true
+P07,FEW_SHOT_QUOTED,3,INIT,"INIT(request_trip)",true
+P07,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(approve_trip, book_flight)",true
+P07,FEW_SHOT_QUOTED,3,MAX_VALUE,"MAX_VALUE(book_hotel, price_per_night, 180)",true
+P07,FEW_SHOT_QUOTED,3,EXISTENCE,"EXISTENCE(submit_travel_report)",false
+P08,ZERO_SHOT,3,INIT,"INIT(log_complaint)",true
+P08,ZERO_SHOT,3,RESPONSE,"RESPONSE(log_complaint, acknowledge_complaint)",true
+P08,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(supervisor_approval, issue_voucher)",true
+P08,ZERO_SHOT,3,MAX_VALUE,"MAX_VALUE(issue_voucher, value, 100)",true
+P08,ZERO_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(escalate_complaint)",true
+P08,FEW_SHOT,3,INIT,"INIT(log_complaint)",true
+P08,FEW_SHOT,3,RESPONSE,"RESPONSE(log_complaint, acknowledge_complaint)",true
+P08,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(supervisor_approval, issue_voucher)",true
+P08,FEW_SHOT,3,MAX_VALUE,"MAX_VALUE(issue_voucher, value, 100)",true
+P08,FEW_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(escalate_complaint)",true
+P08,FEW_SHOT_QUOTED,3,INIT,"INIT(log_complaint)",true
+P08,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(log_complaint, acknowledge_complaint)",true
+P08,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(supervisor_approval, issue_voucher)",true
+P08,FEW_SHOT_QUOTED,3,MAX_VALUE,"MAX_VALUE(issue_voucher, value, 100)",true
+P08,FEW_SHOT_QUOTED,3,AT_MOST_ONE,"AT_MOST_ONE(escalate_complaint)",true
+P09,ZERO_SHOT,3,INIT,"INIT(submit_application)",true
+P09,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(verify_documents, open_account)",false
+P09,ZERO_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(refuse_application, open_account)",false
+P09,ZERO_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(source_of_funds_check, initial_deposit, amount, 10000)",false
+P09,ZERO_SHOT,3,RESPONSE,"RESPONSE(open_account, send_welcome_pack)",false
+P09,FEW_SHOT,3,INIT,"INIT(submit_application)",true
+P09,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(verify_documents, open_account)",true
+P09,FEW_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(refuse_application, open_account)",false
+P09,FEW_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(source_of_funds_check, initial_deposit, amount, 10000)",false
+P09,FEW_SHOT,3,RESPONSE,"RESPONSE(open_account, send_welcome_pack)",true
+P09,FEW_SHOT_QUOTED,3,INIT,"INIT(submit_application)",true
+P09,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(verify_documents, open_account)",true
+P09,FEW_SHOT_QUOTED,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(refuse_application, open_account)",false
+P09,FEW_SHOT_QUOTED,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(source_of_funds_check, initial_deposit, amount, 10000)",false
+P09,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(open_account, send_welcome_pack)",false
+P10,ZERO_SHOT,3,INIT,"INIT(create_change_request)",true
+P10,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(run_tests, deploy_production)",true
+P10,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(cab_approval, deploy_production)",true
+P10,ZERO_SHOT,3,RESPONSE,"RESPONSE(deployment_failed, rollback)",true
+P10,ZERO_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(deploy_production)",true
+P10,FEW_SHOT,3,INIT,"INIT(create_change_request)",true
+P10,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(run_tests, deploy_production)",true
+P10,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(cab_approval, deploy_production)",true
+P10,FEW_SHOT,3,RESPONSE,"RESPONSE(deployment_failed, rollback)",true
+P10,FEW_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(deploy_production)",true
+P10,FEW_SHOT_QUOTED,3,INIT,"INIT(create_change_request)",true
+P10,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(run_tests, deploy_production)",true
+P10,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(cab_approval, deploy_production)",true
+P10,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(deployment_failed, rollback)",true
+P10,FEW_SHOT_QUOTED,3,AT_MOST_ONE,"AT_MOST_ONE(deploy_production)",true
+P11,ZERO_SHOT,3,INIT,"INIT(submit_leave_request)",true
+P11,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(team_lead_approval, start_leave)",false
+P11,ZERO_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(team_lead_approval, decline_request)",false
+P11,ZERO_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(hr_approval, start_leave, days, 15)",false
+P11,FEW_SHOT,3,INIT,"INIT(submit_leave_request)",true
+P11,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(team_lead_approval, start_leave)",true
+P11,FEW_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(team_lead_approval, decline_request)",true
+P11,FEW_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(hr_approval, start_leave, days, 15)",true
+P11,FEW_SHOT_QUOTED,3,INIT,"INIT(submit_leave_request)",true
+P11,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(team_lead_approval, start_leave)",true
+P11,FEW_SHOT_QUOTED,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(team_lead_approval, decline_request)",true
+P11,FEW_SHOT_QUOTED,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(hr_approval, start_leave, days, 15)",false
+P12,ZERO_SHOT,3,INIT,"INIT(collect_details)",true
+P12,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(validate_tax_number, activate_vendor)",false
+P12,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(verify_bank_account, activate_vendor)",false
+P12,ZERO_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(activate_vendor)",true
+P12,ZERO_SHOT,3,RESPONSE,"RESPONSE(activate_vendor, notify_purchasing)",false
+P12,FEW_SHOT,3,INIT,"INIT(collect_details)",true
+P12,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(validate_tax_number, activate_vendor)",true
+P12,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(verify_bank_account, activate_vendor)",true
+P12,FEW_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(activate_vendor)",true
+P12,FEW_SHOT,3,RESPONSE,"RESPONSE(activate_vendor, notify_purchasing)",true
+P12,FEW_SHOT_QUOTED,3,INIT,"INIT(collect_details)",true
+P12,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(validate_tax_number, activate_vendor)",true
+P12,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(verify_bank_account, activate_vendor)",true
+P12,FEW_SHOT_QUOTED,3,AT_MOST_ONE,"AT_MOST_ONE(activate_vendor)",true
+P12,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(activate_vendor, notify_purchasing)",true
+P13,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(check_prescription, dispense_medication)",true
+P13,ZERO_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(countersign, dispense_medication, quantity, 30)",true
+P13,ZERO_SHOT,3,MAX_VALUE,"MAX_VALUE(dispense_medication, quantity, 90)",true
+P13,ZERO_SHOT,3,RESPONSE,"RESPONSE(dispense_medication, record_in_register)",true
+P13,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(check_prescription, dispense_medication)",true
+P13,FEW_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(countersign, dispense_medication, quantity, 30)",false
+P13,FEW_SHOT,3,MAX_VALUE,"MAX_VALUE(dispense_medication, quantity, 90)",true
+P13,FEW_SHOT,3,RESPONSE,"RESPONSE(dispense_medication, record_in_register)",true
+P13,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(check_prescription, dispense_medication)",true
+P13,FEW_SHOT_QUOTED,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(countersign, dispense_medication, quantity, 30)",false
+P13,FEW_SHOT_QUOTED,3,MAX_VALUE,"MAX_VALUE(dispense_medication, quantity, 90)",true
+P13,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(dispense_medication, record_in_register)",true
+P14,ZERO_SHOT,3,INIT,"INIT(submit_application)",true
+P14,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(credit_check, sign_lease)",false
+P14,ZERO_SHOT,3,MAX_VALUE,"MAX_VALUE(pay_deposit, amount, 4500)",true
+P14,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(pay_deposit, hand_over_keys)",true
+P14,ZERO_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(withdraw_application, sign_lease)",false
+P14,FEW_SHOT,3,INIT,"INIT(submit_application)",true
+P14,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(credit_check, sign_lease)",true
+P14,FEW_SHOT,3,MAX_VALUE,"MAX_VALUE(pay_deposit, amount, 4500)",true
+P14,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(pay_deposit, hand_over_keys)",true
+P14,FEW_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(withdraw_application, sign_lease)",false
+P14,FEW_SHOT_QUOTED,3,INIT,"INIT(submit_application)",true
+P14,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(credit_check, sign_lease)",true
+P14,FEW_SHOT_QUOTED,3,MAX_VALUE,"MAX_VALUE(pay_deposit, amount, 4500)",true
+P14,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(pay_deposit, hand_over_keys)",true
+P14,FEW_SHOT_QUOTED,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(withdraw_application, sign_lease)",false
+P15,ZERO_SHOT,3,INIT,"INIT(submit_proposal)",true
+P15,ZERO_SHOT,3,RESPONSE,"RESPONSE(submit_proposal, eligibility_check)",false
+P15,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(external_review, award_funding)",true
+P15,ZERO_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(board_approval, award_funding, amount, 200000)",false
+P15,ZERO_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(award_funding)",true
+P15,FEW_SHOT,3,INIT,"INIT(submit_proposal)",true
+P15,FEW_SHOT,3,RESPONSE,"RESPONSE(submit_proposal, eligibility_check)",false
+P15,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(external_review, award_funding)",true
+P15,FEW_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(board_approval, award_funding, amount, 200000)",true
+P15,FEW_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(award_funding)",true
+P15,FEW_SHOT_QUOTED,3,INIT,"INIT(submit_proposal)",true
+P15,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(submit_proposal, eligibility_check)",false
+P15,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(external_review, award_funding)",true
+P15,FEW_SHOT_QUOTED,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(board_approval, award_funding, amount, 200000)",false
+P15,FEW_SHOT_QUOTED,3,AT_MOST_ONE,"AT_MOST_ONE(award_funding)",true
+P16,ZERO_SHOT,3,INIT,"INIT(issue_rma)",true
+P16,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(inspect_device, refund_customer)",false
+P16,ZERO_SHOT,3,MAX_VALUE,"MAX_VALUE(refund_customer, amount, 800)",true
+P16,ZERO_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(repair_device, refund_customer)",false
+P16,ZERO_SHOT,3,RESPONSE,"RESPONSE(repair_device, ship_back)",false
+P16,FEW_SHOT,3,INIT,"INIT(issue_rma)",true
+P16,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(inspect_device, refund_customer)",true
+P16,FEW_SHOT,3,MAX_VALUE,"MAX_VALUE(refund_customer, amount, 800)",true
+P16,FEW_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(repair_device, refund_customer)",false
+P16,FEW_SHOT,3,RESPONSE,"RESPONSE(repair_device, ship_back)",false
+P16,FEW_SHOT_QUOTED,3,INIT,"INIT(issue_rma)",true
+P16,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(inspect_device, refund_customer)",false
+P16,FEW_SHOT_QUOTED,3,MAX_VALUE,"MAX_VALUE(refund_customer, amount, 800)",true
+P16,FEW_SHOT_QUOTED,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(repair_device, refund_customer)",true
+P16,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(repair_device, ship_back)",false
+P17,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(format_check, assign_reviewers)",false
+P17,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(collect_reviews, accept_paper)",false
+P17,ZERO_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(accept_paper, reject_paper)",true
+P17,ZERO_SHOT,3,RESPONSE,"RESPONSE(accept_paper, author_registration)",true
+P17,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(format_check, assign_reviewers)",false
+P17,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(collect_reviews, accept_paper)",false
+P17,FEW_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(accept_paper, reject_paper)",true
+P17,FEW_SHOT,3,RESPONSE,"RESPONSE(accept_paper, author_registration)",true
+P17,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(format_check, assign_reviewers)",false
+P17,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(collect_reviews, accept_paper)",true
+P17,FEW_SHOT_QUOTED,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(accept_paper, reject_paper)",true
+P17,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(accept_paper, author_registration)",true
+P18,ZERO_SHOT,3,INIT,"INIT(submit_plans)",true
+P18,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(zoning_check, issue_permit)",false
+P18,ZERO_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(environmental_assessment, issue_permit, estimated_cost, 1000000)",false
+P18,ZERO_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(issue_permit)",true
+P18,ZERO_SHOT,3,RESPONSE,"RESPONSE(issue_permit, publish_in_gazette)",false
+P18,FEW_SHOT,3,INIT,"INIT(submit_plans)",true
+P18,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(zoning_check, issue_permit)",true
+P18,FEW_SHOT,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(environmental_assessment, issue_permit, estimated_cost, 1000000)",false
+P18,FEW_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(issue_permit)",false
+P18,FEW_SHOT,3,RESPONSE,"RESPONSE(issue_permit, publish_in_gazette)",true
+P18,FEW_SHOT_QUOTED,3,INIT,"INIT(submit_plans)",true
+P18,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(zoning_check, issue_permit)",true
+P18,FEW_SHOT_QUOTED,3,PRECEDENCE_ABOVE,"PRECEDENCE_ABOVE(environmental_assessment, issue_permit, estimated_cost, 1000000)",false
+P18,FEW_SHOT_QUOTED,3,AT_MOST_ONE,"AT_MOST_ONE(issue_permit)",true
+P18,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(issue_permit, publish_in_gazette)",true
+P19,ZERO_SHOT,3,INIT,"INIT(report_transaction)",true
+P19,ZERO_SHOT,3,EXISTENCE,"EXISTENCE(contact_merchant)",true
+P19,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(contact_merchant, file_chargeback)",false
+P19,ZERO_SHOT,3,MAX_VALUE,"MAX_VALUE(provisional_credit, amount, 2500)",true
+P19,ZERO_SHOT,3,RESPONSE,"RESPONSE(dispute_lost, reverse_credit)",false
+P19,ZERO_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(dispute_won, dispute_lost)",true
+P19,FEW_SHOT,3,INIT,"INIT(report_transaction)",true
+P19,FEW_SHOT,3,EXISTENCE,"EXISTENCE(contact_merchant)",false
+P19,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(contact_merchant, file_chargeback)",false
+P19,FEW_SHOT,3,MAX_VALUE,"MAX_VALUE(provisional_credit, amount, 2500)",true
+P19,FEW_SHOT,3,RESPONSE,"RESPONSE(dispute_lost, reverse_credit)",false
+P19,FEW_SHOT,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(dispute_won, dispute_lost)",true
+P19,FEW_SHOT_QUOTED,3,INIT,"INIT(report_transaction)",true
+P19,FEW_SHOT_QUOTED,3,EXISTENCE,"EXISTENCE(contact_merchant)",false
+P19,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(contact_merchant, file_chargeback)",false
+P19,FEW_SHOT_QUOTED,3,MAX_VALUE,"MAX_VALUE(provisional_credit, amount, 2500)",true
+P19,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(dispute_lost, reverse_credit)",false
+P19,FEW_SHOT_QUOTED,3,NOT_COEXISTENCE,"NOT_COEXISTENCE(dispute_won, dispute_lost)",true
+P20,ZERO_SHOT,3,INIT,"INIT(submit_form)",true
+P20,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(verify_documents, invite_interview)",false
+P20,ZERO_SHOT,3,PRECEDENCE,"PRECEDENCE(conduct_interview, make_offer)",false
+P20,ZERO_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(make_offer)",true
+P20,ZERO_SHOT,3,RESPONSE,"RESPONSE(make_offer, send_enrolment_instructions)",true
+P20,ZERO_SHOT,3,MAX_VALUE,"MAX_VALUE(award_scholarship, amount, 12000)",true
+P20,FEW_SHOT,3,INIT,"INIT(submit_form)",true
+P20,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(verify_documents, invite_interview)",true
+P20,FEW_SHOT,3,PRECEDENCE,"PRECEDENCE(conduct_interview, make_offer)",true
+P20,FEW_SHOT,3,AT_MOST_ONE,"AT_MOST_ONE(make_offer)",true
+P20,FEW_SHOT,3,RESPONSE,"RESPONSE(make_offer, send_enrolment_instructions)",true
+P20,FEW_SHOT,3,MAX_VALUE,"MAX_VALUE(award_scholarship, amount, 12000)",true
+P20,FEW_SHOT_QUOTED,3,INIT,"INIT(submit_form)",true
+P20,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(verify_documents, invite_interview)",true
+P20,FEW_SHOT_QUOTED,3,PRECEDENCE,"PRECEDENCE(conduct_interview, make_offer)",true
+P20,FEW_SHOT_QUOTED,3,AT_MOST_ONE,"AT_MOST_ONE(make_offer)",true
+P20,FEW_SHOT_QUOTED,3,RESPONSE,"RESPONSE(make_offer, send_enrolment_instructions)",true
+P20,FEW_SHOT_QUOTED,3,MAX_VALUE,"MAX_VALUE(award_scholarship, amount, 12000)",true
