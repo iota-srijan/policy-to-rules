@@ -32,12 +32,12 @@ The rules are written in a small Declare-style language of 8 templates:
 
 **What we found**
 1. **The model over-constrains.** Extracted rules miss few violations (3–6%), but they reject 29–48% of cases the policy allows. A checker built from them would mostly block legitimate work, not let bad work through.
-2. **Asking for a quote helps, and the filter is not why.** Few-shot + quotes cut false alarms from 48% to 29% (paired difference −0.19 [−0.32, −0.06]) and raised precision by 0.20 [+0.12, +0.29]. But the grounding filter dropped only 1 rule in 60 answers. The gain comes from making the model point at a sentence, not from removing invented rules.
-3. **Conditional rules are flattened into caps.** "Orders above 10,000 need the director's sign-off" (`PRECEDENCE_ABOVE`) was read as "no order may exceed 10,000" (`MAX_VALUE`) in 9, 14 and 17 of 24 cases. Examples and quotes made this *worse*, down to 0/24 correct with quotes. Every flattened rule blocks all large legitimate orders.
-4. **Order rules are confused in both directions.** "A refund may only be issued after the check" (`PRECEDENCE`) was written as "every check is followed by a refund" (`RESPONSE`) in 33 of 84 cases zero-shot; examples cut this to 12–15. One such rule is enough to ruin a checker (case study below).
-5. **Text-level scores hide what matters.** Of the 180 extractions, only 7 differ from gold as text yet make no behaviour error; a single reversed rule can turn a 0.78-precision extraction into one that flags 79% of runs.
+2. **Asking for a quote helps, and the filter is not why.** Compared with zero-shot, few-shot + quotes cut false alarms from 48% to 29% (paired difference −0.19 [−0.32, −0.06]) and raised precision by 0.20 [+0.12, +0.29]; part of that is the examples. Compared with few-shot alone, the quote request by itself cut false alarms from 41% to 29% (−0.12 [−0.23, −0.02]) and raised precision by 0.07 [+0.02, +0.13]. But the grounding filter dropped only 1 rule in 60 answers. The gain comes from making the model point at a sentence, not from removing invented rules.
+3. **Conditional rules are flattened into caps.** Rules like "orders above 10,000 need the director's sign-off" (`PRECEDENCE_ABOVE`) were read as "no order may exceed 10,000" (`MAX_VALUE`) in 9, 14 and 17 of 24 cases; that procurement rule itself was flattened in all 9 extractions. Examples and quotes made this *worse*, down to 0/24 correct with quotes. Every flattened rule blocks all large legitimate orders.
+4. **Order rules are confused in both directions.** Rules like "B may only happen after A" (`PRECEDENCE`) were written as "every A is followed by B" (`RESPONSE`) in 33 of 84 cases zero-shot; examples cut this to 12–15. One such rule is enough to ruin a checker (case study below).
+5. **Text-level scores hide what matters.** Of the 180 extractions, only 7 differ from gold as text yet make no behaviour error; in the case study, one misread rule alone flags 54% of runs, and a 0.78-precision extraction flags 79%.
 
-**Case study: AgentGuard's refund policy** ([`results/agentguard-case.md`](results/agentguard-case.md)). With examples, 7 of 9 extractions equal the human rules exactly and flag the same 10 of AgentGuard's 240 runs (the 10 that skipped the policy check). Zero-shot added `RESPONSE(check_policy, issue_refund)`, "every policy check must be followed by a refund", and flagged 186–189 runs, including every correct rejection. Even the perfect rules miss 45 runs that AgentGuard's auditor flags: all of them stopped without a decision or email. The written policy never says a request must end with a decision, so no extraction from that text could catch them. The gap is in the policy, not the model.
+**Case study: AgentGuard's refund policy** ([`results/agentguard-case.md`](results/agentguard-case.md)). With examples, 4 of 6 extractions equal the human rules exactly, and 5 of 6 flag the same 10 of AgentGuard's 240 runs (the 10 that skipped the policy check). Every zero-shot extraction replaced the precedence rule with `RESPONSE(check_policy, issue_refund)`, "every policy check must be followed by a refund". That rule alone flags 130 runs (54%), including every correct rejection; with their other extra rules, the zero-shot sets flagged 186–189 runs. Even the perfect rules miss 45 runs that AgentGuard's auditor flags: all of them stopped without a decision or email. The written policy never says a request must end with a decision, so no extraction from that text could catch them. The gap is in the policy, not the model.
 
 ## Method
 
@@ -66,9 +66,9 @@ Needs JDK 21+, [Ollama](https://ollama.com) with `qwen2.5:7b`, and Python 3.11+ 
 
 ```powershell
 .\mvnw.cmd test                                                   # 27 tests, no LLM needed
-.\run.cmd -Dexec.args="3"                                         # full experiment, writes out\run-<time>\
+.\run.cmd "-Dexec.args=3"                                         # full experiment, writes out\run-<time>\
 python analysis\stats.py out\run-<time>                           # statistics + docs\results.png
-.\run.cmd -Dexec.mainClass=policytorules.AgentGuardCase           # case study (needs ..\agent-guard\results)
+.\run.cmd "-Dexec.mainClass=policytorules.AgentGuardCase"         # case study (needs ..\agent-guard\results)
 ```
 
 Raw data for the results above: [`results/main-run/`](results/main-run) (results.csv, gold_hits.csv, extractions.jsonl with every raw LLM answer, summary.md, stats.md).
